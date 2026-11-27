@@ -1,25 +1,25 @@
-# RustXNG
+# searx
 
 [日本語](README.ja.md) · [한국어](README.ko.md)
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="static/logo-wordmark-light.png">
-    <img src="static/logo-wordmark.png" alt="RustXNG" width="440">
+    <img src="static/logo-wordmark.png" alt="searx" width="440">
   </picture>
 </p>
 
-RustXNG is a self-hosted metasearch engine written in Rust, based on [SearXNG](https://github.com/searxng/searxng). It combines results from external search providers and can fetch page text for AI agents through a JSON API or MCP.
+searx is a self-hosted metasearch engine written in Rust, based on [SearXNG](https://github.com/searxng/searxng). It combines results from external search providers and can fetch page text for AI agents through a JSON API or MCP.
 
-RustXNG does not maintain a web-scale search index. You can add a local index of selected sites with `rustxng-index` and import Wikipedia dumps separately.
+searx does not maintain a web-scale search index. You can add a local index of selected sites with `searx-index` and import Wikipedia dumps separately.
 
 ## Quick start
 
-Install from the [releases page](https://github.com/RustXNG/RustXNG/releases) or with Cargo. Release binaries are available for Linux, macOS and Windows; check the matching asset and its SHA-256 sidecar before running it.
+Install from the [releases page](https://github.com/bresilla/searx/releases) or with Cargo. Release binaries are available for Linux, macOS and Windows; check the matching asset and its SHA-256 sidecar before running it.
 
 <!-- x-release-please-start-version -->
 ```bash
-cargo install --git https://github.com/RustXNG/RustXNG.git --tag v0.32.0 --locked
+cargo install --git https://github.com/bresilla/searx.git --tag v0.32.0 --locked
 ```
 <!-- x-release-please-end -->
 
@@ -28,7 +28,7 @@ Rust 1.89 or newer and a C build toolchain are required for source installation.
 Start a local server:
 
 ```bash
-rustxng --bind 127.0.0.1 --port 29483
+searx --bind 127.0.0.1 --port 29483
 ```
 
 Search from another terminal:
@@ -45,12 +45,12 @@ The web interface is at <http://127.0.0.1:29483/>. The search endpoint also supp
 
 ## Use from an AI agent
 
-If the agent is expected to install RustXNG itself, the [agent setup guide](docs/AGENT-SETUP.md) is written for exactly that: it covers release-binary selection and checksum verification, starting a loopback service, verifying a small search, and the record to report back.
+If the agent is expected to install searx itself, the [agent setup guide](docs/AGENT-SETUP.md) is written for exactly that: it covers release-binary selection and checksum verification, starting a loopback service, verifying a small search, and the record to report back.
 
 Start the built-in MCP server:
 
 ```bash
-rustxng mcp
+searx mcp
 ```
 
 MCP exposes two read-only tools:
@@ -76,13 +76,13 @@ Standard's shipped entries are documented APIs, RSS or JSON endpoints — no hum
 
 | Profile | Command | Sources |
 | --- | --- | --- |
-| Standard | `rustxng` | 34 keyless entries with recorded endpoint/use conditions, plus local indexes |
-| Clean | `rustxng --profile clean` | Search only prebuilt local crawl and Wikipedia-dump indexes; no external search-provider requests |
-| Full | `rustxng --profile full` | Additional HTML providers, including sources with restrictive or unverified automation terms, plus billed Exa Search (skipped at startup when `EXA_API_KEY` is absent) |
+| Standard | `searx` | 34 keyless entries with recorded endpoint/use conditions, plus local indexes |
+| Clean | `searx --profile clean` | Search only prebuilt local crawl and Wikipedia-dump indexes; no external search-provider requests |
+| Full | `searx --profile full` | Additional HTML providers, including sources with restrictive or unverified automation terms, plus billed Exa Search (skipped at startup when `EXA_API_KEY` is absent) |
 
 **Full is not a permission bypass.** Do not enable a provider without the permissions required for your use. A private instance does not override provider terms. Clean is a configuration choice, not a certification of legal compliance.
 
-The selected profile also works with MCP, for example `rustxng mcp --profile clean`. Standard and Full send queries to their enabled external providers even when RustXNG runs locally. Clean searches local indexes only, but explicitly requested raw page fetching or other network-backed features can still make outbound requests. Full's Exa integration is opt-in and billed; an API key alone does not enable Exa in Standard.
+The selected profile also works with MCP, for example `searx mcp --profile clean`. Standard and Full send queries to their enabled external providers even when searx runs locally. Clean searches local indexes only, but explicitly requested raw page fetching or other network-backed features can still make outbound requests. Full's Exa integration is opt-in and billed; an API key alone does not enable Exa in Standard.
 
 Standard excludes unreviewed providers from its defaults. Reviews apply to the documented retrieval scope, **not** every commercial use, content licence, storage policy or redistribution scenario. See [provider conditions](docs/PROVIDERS.md) and [dated measurements](docs/ISSUE-RESOLUTION-2026-11-05.md).
 
@@ -92,7 +92,7 @@ A Docker image is available:
 
 ```bash
 docker run --rm -p 127.0.0.1:29483:29483 \
-  -e SEARXNG_PORT=29483 ghcr.io/sahenjp/rustxng:latest \
+  -e SEARXNG_PORT=29483 ghcr.io/bresilla/searx:latest \
   --bind 0.0.0.0 --port 29483
 ```
 
@@ -106,16 +106,16 @@ idle_timeout = 600
 ```
 
 ```bash
-rustxng --config my-settings.toml
+searx --config my-settings.toml
 ```
 
-A custom settings file is layered over the selected profile; avoid copying all shipped settings or adding an unintended engine override. `rustxng --check-config` loads the profile and settings, builds the engines and prints `{"profile", "ready", "engines", "local_index", "reasons", "warnings"}` without opening a socket (warnings cover valid-but-surprising settings such as `search.max_page = 0`), so a broken configuration fails before the service starts. Use `rustxng --check-update` to check for a release or `rustxng --update` for a supported binary installation. For managed packages and containers, use the original installation method.
+A custom settings file is layered over the selected profile; avoid copying all shipped settings or adding an unintended engine override. `searx --check-config` loads the profile and settings, builds the engines and prints `{"profile", "ready", "engines", "local_index", "reasons", "warnings"}` without opening a socket (warnings cover valid-but-surprising settings such as `search.max_page = 0`), so a broken configuration fails before the service starts. Use `searx --check-update` to check for a release or `searx --update` for a supported binary installation. For managed packages and containers, use the original installation method.
 
 The `/healthz` endpoint checks the process, not the availability of upstream providers. `/readyz` reports whether any source is configured at all (`engines`, `local_index`) and answers 503 when a profile can serve pages but cannot search; it never contacts a provider. Use a real JSON search to verify that results are returned. Runtime metrics are exposed at `/stats` and `/metrics`.
 
 ## Checking the providers
 
-`rustxng --check-engines` probes every enabled engine once and prints one line per engine with its status (`ok`, `empty`, `blocked`, `broken`, `timeout`, `needs_config`), the number of results and the latency. Add `--json` for a machine-readable summary, `--query` to probe with a different term, and `--timeout` to bound each request. It opens no socket for the HTTP API and never writes to the response cache; `needs_config` means the entry cannot run until its key or endpoint is configured.
+`searx --check-engines` probes every enabled engine once and prints one line per engine with its status (`ok`, `empty`, `blocked`, `broken`, `timeout`, `needs_config`), the number of results and the latency. Add `--json` for a machine-readable summary, `--query` to probe with a different term, and `--timeout` to bound each request. It opens no socket for the HTTP API and never writes to the response cache; `needs_config` means the entry cannot run until its key or endpoint is configured.
 
 A blocked or broken entry is a fact about the provider, not about the instance: rate limits, CAPTCHAs and protocol changes happen continuously. Suspended engines are reported with their reason and remaining time in the JSON response (`suspended_engines`) and on the results page, so a smaller result set is explainable.
 
@@ -127,7 +127,7 @@ All figures measure whether a reference page was retrieved, **not the accuracy o
 
 Every number is self-reported: one maintainer, one machine, one network. Reproduce them yourself with the commands in [docs/BENCHMARK.md](docs/BENCHMARK.md) before relying on any figure.
 
-Also note the structural difference behind any comparison to Exa or Tavily: RustXNG merges many independent sources into one ranked list, while those APIs return results from a single index. Merging itself raises hit rates, so the measured gap is not a like-for-like measure of per-source quality. Read the figures as an engineering record, not a head-to-head win.
+Also note the structural difference behind any comparison to Exa or Tavily: searx merges many independent sources into one ranked list, while those APIs return results from a single index. Merging itself raises hit rates, so the measured gap is not a like-for-like measure of per-source quality. Read the figures as an engineering record, not a head-to-head win.
 
 ## Documentation
 
@@ -139,6 +139,6 @@ Also note the structural difference behind any comparison to Exa or Tavily: Rust
 
 ## Contributing and license
 
-Bug reports and contributions are welcome through [Issues](https://github.com/RustXNG/RustXNG/issues), [Discussions](https://github.com/RustXNG/RustXNG/discussions) and pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and [MAINTAINERS.md](MAINTAINERS.md).
+Bug reports and contributions are welcome through [Issues](https://github.com/bresilla/searx/issues), [Discussions](https://github.com/bresilla/searx/discussions) and pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and [MAINTAINERS.md](MAINTAINERS.md).
 
-RustXNG is licensed under [AGPL-3.0-or-later](LICENSE). It builds on SearXNG's design and engine behavior; upstream and third-party attribution is preserved in [NOTICE](NOTICE). A code license does not grant permission to collect or redistribute data from external search providers.
+searx is licensed under [AGPL-3.0-or-later](LICENSE). It builds on SearXNG's design and engine behavior; upstream and third-party attribution is preserved in [NOTICE](NOTICE). A code license does not grant permission to collect or redistribute data from external search providers.

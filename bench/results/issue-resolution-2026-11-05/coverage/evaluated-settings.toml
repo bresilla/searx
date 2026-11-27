@@ -1,10 +1,10 @@
-# rustxng settings — the format mirrors SearXNG's `settings.yml`.
+# searx settings — the format mirrors SearXNG's `settings.yml`.
 # Everything here can be overridden by a user file passed with `--config` or
 # `SEARXNG_SETTINGS_PATH`. See README.md and docs/PORTING.md.
 
 [general]
 debug = false
-instance_name = "RustXNG"
+instance_name = "searx"
 contact_url = ""
 enable_metrics = true
 
@@ -13,7 +13,7 @@ bind_address = "127.0.0.1"
 port = 29483
 # リクエストが無いままこの秒数が過ぎたら終了する（0 で無効）。
 # rdsh などが起動するサイドカーが残り続けるのを防ぐ用途。
-# 環境変数 RUSTXNG_IDLE_TIMEOUT でも指定できる。
+# 環境変数 SEARX_IDLE_TIMEOUT でも指定できる。
 idle_timeout = 0
 # Empty or the legacy sample key generates a random key at startup. Set your
 # own shared secret for stable signatures across restarts or multiple workers.
@@ -34,10 +34,10 @@ autocomplete = "wikipedia"
 autocomplete_min = 4
 default_lang = "auto"
 # --- 自前の索引（無ければ使わない）---
-# rustxng-index で作る BM25 索引（docs/LOCAL-INDEX.md）。空文字列で無効。
+# searx-index で作る BM25 索引（docs/LOCAL-INDEX.md）。空文字列で無効。
 # ディレクトリが無ければ黙って使わない。ヒットは上流の結果に足される。
 local_index_path = "index-docs"
-# Wikipedia の公式ダンプから作る索引（rustxng-wikidump、docs/WIKIPEDIA-INDEX.md）。
+# Wikipedia の公式ダンプから作る索引（searx-wikidump、docs/WIKIPEDIA-INDEX.md）。
 # 外部への問い合わせは増えない。ディレクトリが無ければ黙って使わない。
 wikipedia_index_path = "index-wikipedia"
 # インデックスのヒットを上流の結果に足す（精度が上がる）

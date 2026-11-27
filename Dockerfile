@@ -15,7 +15,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 --create-home searxng
 WORKDIR /app
-COPY --chmod=755 --from=build /app/target/release/rustxng /usr/local/bin/rustxng
+COPY --chmod=755 --from=build /app/target/release/searx /usr/local/bin/searx
 # The defaults and the profiles (--profile) are built into the binary. This
 # file only holds overrides; mount your own over it.
 RUN printf '%s\n' '# Overrides laid over the built-in defaults and the chosen --profile.' \
@@ -25,5 +25,5 @@ COPY --chmod=644 LICENSE NOTICE /app/
 USER searxng
 ENV SEARXNG_SETTINGS_PATH=/app/settings.toml
 EXPOSE 29483
-ENTRYPOINT ["/usr/local/bin/rustxng"]
+ENTRYPOINT ["/usr/local/bin/searx"]
 CMD ["--bind", "0.0.0.0", "--port", "29483"]

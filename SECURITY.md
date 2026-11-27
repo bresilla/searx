@@ -2,14 +2,14 @@
 
 ## Private reporting
 
-Please report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/RustXNG/RustXNG/security/advisories/new),
+Please report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/bresilla/searx/security/advisories/new),
 not a public Issue or Discussion. This feature is enabled for the repository.
 Include the affected version, configuration, minimal reproduction and expected impact, without real credentials or private data.
 The owner coordinates investigation and disclosure; no response-time guarantee is currently offered.
 
 ## Current limitations
 
-RustXNG retrieves untrusted upstream information. Local hosting and a successful health check do not establish safety.
+searx retrieves untrusted upstream information. Local hosting and a successful health check do not establish safety.
 The [2026-11-02 audit](docs/AUDIT-2026-11-02.md) records findings against commit fef998b, including DNS/IPv6/redirect
 SSRF gaps, unsafe result URL schemes, response-size limits, cache identity and research API resource limits.
 Read that report and the current fixes before exposing the service or enabling untrusted page fetching.
@@ -42,7 +42,7 @@ inherit the exemption. Decoded engine response bodies are cut while streaming at
 8 MiB (previously unbounded), so one hostile or compromised upstream cannot
 inflate the process by the size of its reply.
 
-`server.secret_key` defaults to empty. At startup RustXNG replaces an empty key
+`server.secret_key` defaults to empty. At startup searx replaces an empty key
 or the historical `ultrasecretkey` example with 32 cryptographically random bytes.
 The generated key lasts for that Searcher instance; signed media links expire on
 restart. For multiple workers or stable links, set your own shared random secret
@@ -78,12 +78,12 @@ This is a dated snapshot, not a claim about the latest advisory database or expl
 The [2026-11-03 audit comparison](docs/audit/2026-11-03/dependencies-summary.json) records an update to
 ctutils 0.4.4 for RUSTSEC-2026-0385. The vulnerability section is then empty, but two `lru 0.12.5`
 unsoundness advisories through MySQL and three maintenance warnings remain. They are tracked in
-[issue #64](https://github.com/RustXNG/RustXNG/issues/64); this is not an advisory-free dependency tree.
+[issue #64](https://github.com/bresilla/searx/issues/64); this is not an advisory-free dependency tree.
 
 The [subsequent dependency update](docs/DEPENDENCY-SECURITY-2026-11-03.md) removes
 the affected `lru` version and updates `serde_with` for GHSA-7gcf-g7xr-8hxj.
 That dated RustSec scan found no vulnerabilities or unsoundness findings, but **at that time** three
-maintenance warnings remained under [issue #79](https://github.com/RustXNG/RustXNG/issues/79). Those three packages have since been removed from the current lockfile.
+maintenance warnings remained under [issue #79](https://github.com/bresilla/searx/issues/79). Those three packages have since been removed from the current lockfile.
 
 Updates require review of actual usage, a locked dependency check, tests and platform/MSRV verification.
 Do not silently suppress a security advisory or present a clean normal CI run as a security audit.

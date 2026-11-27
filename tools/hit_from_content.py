@@ -37,7 +37,7 @@ def main() -> int:
     args = parser.parse_args()
 
     files = [
-        ("RustXNG", "bench/content-rustxng.json"),
+        ("searx", "bench/content-searx.json"),
         ("SearXNG", "bench/content-searxng.json"),
         ("Tavily", "bench/content-tavily.json"),
         ("Exa", "bench/content-exa.json"),

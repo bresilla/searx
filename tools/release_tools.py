@@ -42,7 +42,7 @@ def notes(text: str, tag: str) -> str:
     body = '\n'.join(lines[start + 1:end]).strip()
     if not body:
         raise ValueError('refuse empty release notes')
-    return f'# RustXNG {tag}\n\n{body}\n'
+    return f'# searx {tag}\n\n{body}\n'
 
 
 def asset_names(tag: str, targets: list[str]) -> list[str]:
@@ -53,7 +53,7 @@ def asset_names(tag: str, targets: list[str]) -> list[str]:
     for target in targets:
         if not re.fullmatch(r'[a-z0-9_]+(?:-[a-z0-9_]+)+', target):
             raise ValueError('invalid target')
-        name = f'rustxng-{tag}-{target}' + ('.exe' if 'windows' in target else '')
+        name = f'searx-{tag}-{target}' + ('.exe' if 'windows' in target else '')
         names += [name, name + '.sha256']
     return names
 

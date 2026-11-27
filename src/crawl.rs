@@ -1,19 +1,19 @@
 //! Pure helpers of the crawler: URL normalisation, indexing directives and
 //! canonical links. They live in the library so they can be unit tested; the
-//! network and threading live in `rustxng-index`.
+//! network and threading live in `searx-index`.
 
 use scraper::{Html, Selector};
 use url::Url;
 
 /// The product token the crawler announces and robots.txt groups are matched
 /// against.
-pub const PRODUCT: &str = "rustxng-index";
+pub const PRODUCT: &str = "searx-index";
 
 /// The User-Agent of every crawler request: a stable, identifiable name with a
 /// place to read about the bot, never a browser look-alike.
 pub fn user_agent(contact: &str) -> String {
     let base = format!(
-        "{PRODUCT}/{} (+https://github.com/RustXNG/RustXNG",
+        "{PRODUCT}/{} (+https://github.com/bresilla/searx",
         env!("CARGO_PKG_VERSION")
     );
     let contact = contact.trim();
@@ -87,7 +87,7 @@ impl Directives {
 }
 
 /// Directives from an `X-Robots-Tag` header value. A value may start with a
-/// user agent token (`rustxng-index: noindex`); tokens for other bots are
+/// user agent token (`searx-index: noindex`); tokens for other bots are
 /// ignored.
 pub fn header_directives(value: &str) -> Directives {
     let mut directives = Directives::default();
@@ -115,7 +115,7 @@ pub fn header_directives(value: &str) -> Directives {
     directives
 }
 
-/// Directives from `<meta name="robots">` / `<meta name="rustxng-index">`.
+/// Directives from `<meta name="robots">` / `<meta name="searx-index">`.
 pub fn meta_directives(html: &Html) -> Directives {
     let mut directives = Directives::default();
     let Ok(selector) = Selector::parse("meta[name][content]") else {
@@ -249,10 +249,10 @@ mod tests {
     #[test]
     fn user_agent_names_the_bot_and_never_pretends_to_be_a_browser() {
         let agent = user_agent("ops@example.org");
-        assert!(agent.starts_with("rustxng-index/"));
+        assert!(agent.starts_with("searx-index/"));
         assert!(agent.contains("ops@example.org"));
         assert!(!agent.contains("Mozilla"));
-        assert!(user_agent("").ends_with("RustXNG)"));
+        assert!(user_agent("").ends_with("searx)"));
     }
 
     #[test]
@@ -273,11 +273,11 @@ mod tests {
     fn header_directives_honour_agent_prefixes() {
         assert!(header_directives("noindex, nofollow").noindex);
         assert!(header_directives("none").nofollow);
-        assert!(header_directives("rustxng-index: noindex").noindex);
+        assert!(header_directives("searx-index: noindex").noindex);
         assert!(!header_directives("googlebot: noindex").noindex);
         assert!(!header_directives("all").noindex);
-        assert!(header_directives("googlebot: nofollow, rustxng-index: noindex").noindex);
-        assert!(!header_directives("rustxng-index: noindex, googlebot: nofollow").nofollow);
+        assert!(header_directives("googlebot: nofollow, searx-index: noindex").noindex);
+        assert!(!header_directives("searx-index: noindex, googlebot: nofollow").nofollow);
         assert!(header_directives("max-snippet: 50, noindex").noindex);
     }
 

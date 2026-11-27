@@ -1,4 +1,4 @@
-//! Latency benchmark for rustxng.
+//! Latency benchmark for searx.
 //!
 //! The binary boots the real application in process, drives it over HTTP like a
 //! client would and reports the latency distribution per query and per engine.
@@ -14,9 +14,9 @@ use std::net::SocketAddr;
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
-use rustxng::aggregator::Searcher;
-use rustxng::settings::Settings;
-use rustxng::web::{AppState, router};
+use searx::aggregator::Searcher;
+use searx::settings::Settings;
+use searx::web::{AppState, router};
 
 const DEFAULT_QUERIES: &[&str] = &[
     "rust programming language",
@@ -309,7 +309,7 @@ async fn main() -> ExitCode {
     }
 
     println!(
-        "rustxng benchmark — {engine_count} engines, {} queries × {} repeats{}",
+        "searx benchmark — {engine_count} engines, {} queries × {} repeats{}",
         args.queries.len(),
         args.repeats,
         if args.time_range.is_empty() {

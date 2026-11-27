@@ -9,8 +9,8 @@ use axum::http::{Request, StatusCode, Uri, header};
 use futures::StreamExt;
 use tower::ServiceExt;
 
-use rustxng::web::{AppState, favicons, image_proxy, router};
-use rustxng::{Searcher, Settings};
+use searx::web::{AppState, favicons, image_proxy, router};
+use searx::{Searcher, Settings};
 
 #[tokio::test]
 async fn media_proxies_refuse_remote_dns_proxies_without_connecting() {

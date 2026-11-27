@@ -47,8 +47,8 @@
 ## 再現手順
 
 ```bash
-cargo build --release --locked --bin rustxng
-target/release/rustxng --profile clean --bind 127.0.0.1 --port 29558 &
+cargo build --release --locked --bin searx
+target/release/searx --profile clean --bind 127.0.0.1 --port 29558 &
 python3 tools/eval_quality.py --base http://127.0.0.1:29558 \
   --questions bench/quality-questions-100.json --delay 0 --json /tmp/clean100.json
 ```
@@ -143,7 +143,7 @@ fixture は合成であり、実サイトの分布を代表しない。実ペー
 ## ビルド構成の差（Phase 3.4）
 
 `--no-default-features`（db-engines を外した slim 構成）と既定構成の release バイナリ。
-両方とも同じマシン・同じツールチェーンで `cargo build --release --locked --bin rustxng`。
+両方とも同じマシン・同じツールチェーンで `cargo build --release --locked --bin searx`。
 
 | 構成 | バイナリ | ビルド時間（実測） |
 | --- | ---: | ---: |
@@ -184,7 +184,7 @@ gold に Wikipedia・論文・公式サイトを含む 100 問のうち到達不
 | --- | --- | --- |
 | 依存パッケージ数 | 442 | `cargo metadata --locked` |
 | 直接依存（`[dependencies]`） | 34 | Cargo.toml |
-| release ビルド（既定 features、依存キャッシュあり） | 1 分 59 秒（wall 119.65s / user 240.42s） | `cargo clean -p rustxng` 後 |
+| release ビルド（既定 features、依存キャッシュあり） | 1 分 59 秒（wall 119.65s / user 240.42s） | `cargo clean -p searx` 後 |
 | release ビルド（`--no-default-features`） | 1 分 44 秒（wall 104.25s / user 200.02s） | 同上 |
 | dev インクリメンタル（lib を touch） | 9.78 秒 | dev profile、既定 features |
 | バイナリ（既定） | 35,805,032 bytes | release |

@@ -1,4 +1,4 @@
-# CURRENT_STATE — RustXNG
+# CURRENT_STATE — searx
 
 基準日: 2026-11-16 / 基準コミット: f7639ce（v0.31.2、main, origin/main と一致）
 
@@ -15,8 +15,8 @@ SearXNG 互換性は維持）。
 
 | 項目 | 値 | 根拠 |
 | --- | --- | --- |
-| パッケージ | rustxng 0.31.2, edition 2024, MSRV 1.89 | Cargo.toml |
-| バイナリ | rustxng / rustxng-index / rustxng-wikidump | Cargo.toml, src/bin |
+| パッケージ | searx 0.31.2, edition 2024, MSRV 1.89 | Cargo.toml |
+| バイナリ | searx / searx-index / searx-wikidump | Cargo.toml, src/bin |
 | エンジン | src/engines/*.rs 272 ファイル | ls src/engines |
 | 設定のエンジン数 | 273（有効 34 / 無効 239） | settings.toml, provider_inventory.py --check |
 | プロファイル | standard（既定）/ clean / full | settings.toml 系 |

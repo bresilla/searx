@@ -4,7 +4,7 @@
 use std::process::Command;
 
 fn binary() -> Command {
-    Command::new(env!("CARGO_BIN_EXE_rustxng"))
+    Command::new(env!("CARGO_BIN_EXE_searx"))
 }
 
 fn json_stdout(output: &std::process::Output) -> serde_json::Value {
@@ -171,10 +171,10 @@ fn sigterm_stops_the_server_gracefully() {
     .expect("write settings");
     drop(file);
 
-    let mut child = Command::new(env!("CARGO_BIN_EXE_rustxng"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_searx"))
         .args(["--config", settings.to_str().expect("utf-8 path")])
         .env("RUST_LOG", "error")
-        .env("RUSTXNG_IDLE_TIMEOUT", "0")
+        .env("SEARX_IDLE_TIMEOUT", "0")
         .spawn()
         .expect("start the server");
 
@@ -336,7 +336,7 @@ fn sigterm_drains_an_in_flight_request() {
     let settings = dir.path().join("settings.toml");
     let (engine_url, accepted, engine) = spawn_delayed_engine(Duration::from_millis(800));
     shutdown_settings(&settings, &engine_url, port, 8);
-    let mut child = Command::new(env!("CARGO_BIN_EXE_rustxng"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_searx"))
         .args(["--config", settings.to_str().expect("utf-8 path")])
         .env("RUST_LOG", "error")
         .spawn()
@@ -377,7 +377,7 @@ fn sigterm_stops_after_the_shutdown_grace() {
     let settings = dir.path().join("settings.toml");
     let (engine_url, accepted, engine) = spawn_delayed_engine(Duration::from_secs(10));
     shutdown_settings(&settings, &engine_url, port, 1);
-    let mut child = Command::new(env!("CARGO_BIN_EXE_rustxng"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_searx"))
         .args(["--config", settings.to_str().expect("utf-8 path")])
         .env("RUST_LOG", "error")
         .spawn()

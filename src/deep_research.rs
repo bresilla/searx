@@ -2,7 +2,7 @@
 //! cited report.
 //!
 //! The flow mirrors the "deep research" agent pattern from the literature
-//! (plan -> search -> fetch -> synthesise). RustXNG already owns the search
+//! (plan -> search -> fetch -> synthesise). searx already owns the search
 //! and fetch halves; this module adds the orchestration plus an optional LLM
 //! for query planning and report synthesis.
 //!

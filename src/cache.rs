@@ -369,7 +369,7 @@ impl Cache {
 ///
 /// Entries written before this prefix existed keep their own TTL and are not
 /// shared with a namespaced instance.
-const VALKEY_KEY_PREFIX: &str = "rustxng:cache:";
+const VALKEY_KEY_PREFIX: &str = "searx:cache:";
 
 /// A cache stored in Valkey / Redis, like the upstream valkey cache backend.
 pub struct ValkeyCache {
@@ -415,7 +415,7 @@ impl ValkeyCache {
 
     /// Prefix of every key this backend owns. `clear` scans only this
     /// namespace, so a shared Valkey database keeps the entries of other
-    /// applications and of older RustXNG versions intact.
+    /// applications and of older searx versions intact.
     fn namespaced(key: &str) -> String {
         format!("{VALKEY_KEY_PREFIX}{key}")
     }
@@ -827,7 +827,7 @@ mod valkey_tests {
             let mut stream = tokio::io::BufReader::new(stream);
             assert_eq!(
                 read_command(&mut stream).await,
-                ["GET", "rustxng:cache:key"]
+                ["GET", "searx:cache:key"]
             );
             stream
                 .get_mut()
@@ -856,7 +856,7 @@ mod valkey_tests {
             let mut stream = tokio::io::BufReader::new(stream);
             assert_eq!(
                 read_command(&mut stream).await,
-                ["GET", "rustxng:cache:key"]
+                ["GET", "searx:cache:key"]
             );
             let mut nested = String::new();
             for _ in 0..MAX_REPLY_DEPTH + 2 {
@@ -886,7 +886,7 @@ mod valkey_tests {
             let mut first = tokio::io::BufReader::new(stream);
             assert_eq!(
                 read_command(&mut first).await,
-                ["GET", "rustxng:cache:first"]
+                ["GET", "searx:cache:first"]
             );
             requested.send(()).unwrap();
             cancelled.await.unwrap();
@@ -901,7 +901,7 @@ mod valkey_tests {
             let mut second = tokio::io::BufReader::new(stream);
             assert_eq!(
                 read_command(&mut second).await,
-                ["GET", "rustxng:cache:second"]
+                ["GET", "searx:cache:second"]
             );
             let payload =
                 r#"{"status":200,"final_url":"https://second.invalid/","body":"c2Vjb25k"}"#;
@@ -1042,7 +1042,7 @@ mod valkey_tests {
             let mut stream = tokio::io::BufReader::new(stream);
             assert_eq!(
                 read_command(&mut stream).await,
-                ["GET", "rustxng:cache:key"]
+                ["GET", "searx:cache:key"]
             );
             let payload = r#"{"status":200,"final_url":"https://example.test/","body":"aGVsbG8=","etag":"\"v1\""}"#;
             stream
@@ -1071,25 +1071,25 @@ mod valkey_tests {
             // client has to keep scanning.
             assert_eq!(
                 read_command(&mut stream).await,
-                ["SCAN", "0", "MATCH", "rustxng:cache:*", "COUNT", "256"]
+                ["SCAN", "0", "MATCH", "searx:cache:*", "COUNT", "256"]
             );
             stream
                 .get_mut()
-                .write_all(b"*2\r\n$1\r\n7\r\n*1\r\n$15\r\nrustxng:cache:a\r\n")
+                .write_all(b"*2\r\n$1\r\n7\r\n*1\r\n$15\r\nsearx:cache:a\r\n")
                 .await
                 .unwrap();
-            assert_eq!(read_command(&mut stream).await, ["DEL", "rustxng:cache:a"]);
+            assert_eq!(read_command(&mut stream).await, ["DEL", "searx:cache:a"]);
             stream.get_mut().write_all(b":1\r\n").await.unwrap();
             assert_eq!(
                 read_command(&mut stream).await,
-                ["SCAN", "7", "MATCH", "rustxng:cache:*", "COUNT", "256"]
+                ["SCAN", "7", "MATCH", "searx:cache:*", "COUNT", "256"]
             );
             stream
                 .get_mut()
-                .write_all(b"*2\r\n$1\r\n0\r\n*1\r\n$15\r\nrustxng:cache:b\r\n")
+                .write_all(b"*2\r\n$1\r\n0\r\n*1\r\n$15\r\nsearx:cache:b\r\n")
                 .await
                 .unwrap();
-            assert_eq!(read_command(&mut stream).await, ["DEL", "rustxng:cache:b"]);
+            assert_eq!(read_command(&mut stream).await, ["DEL", "searx:cache:b"]);
             stream.get_mut().write_all(b":1\r\n").await.unwrap();
         });
         let cache = Cache::valkey(&url, Duration::from_secs(60));
@@ -1108,12 +1108,12 @@ mod valkey_tests {
             let mut stream = tokio::io::BufReader::new(stream);
             assert_eq!(
                 read_command(&mut stream).await,
-                ["EXPIRE", "rustxng:cache:key", "60"]
+                ["EXPIRE", "searx:cache:key", "60"]
             );
             stream.get_mut().write_all(b":1\r\n").await.unwrap();
             assert_eq!(
                 read_command(&mut stream).await,
-                ["EXPIRE", "rustxng:cache:missing", "60"]
+                ["EXPIRE", "searx:cache:missing", "60"]
             );
             stream.get_mut().write_all(b":0\r\n").await.unwrap();
         });

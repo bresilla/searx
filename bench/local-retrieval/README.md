@@ -1,6 +1,6 @@
 # Local retrieval evaluation
 
-Measured code commit: [`be8f921`](https://github.com/TKY-27/RustXNG/commit/be8f9212792e34c1445d5767b008a2572b03e6bb).
+Measured code commit: [`be8f921`](https://github.com/bresilla/searx/commit/be8f9212792e34c1445d5767b008a2572b03e6bb).
 This directory adds evaluation evidence without further production-code changes.
 
 This evaluates local-index retrieval and result-fusion regressions. It does not
@@ -183,10 +183,10 @@ cargo check --offline --locked --no-default-features --all-targets
 cargo build --offline --locked --bins --example local_index_eval
 python3 -m unittest discover -s tools -p 'test_*.py'
 python3 tools/provider_inventory.py --check
-python3 tools/smoke_agent_setup.py --binary target/debug/rustxng
+python3 tools/smoke_agent_setup.py --binary target/debug/searx
 ```
 
-If `CARGO_TARGET_DIR` is set, pass its `debug/rustxng` path to the smoke test.
+If `CARGO_TARGET_DIR` is set, pass its `debug/searx` path to the smoke test.
 The Python suite includes a regression verifying that request timeouts and
 immediate connection failures remain in latency and quality accounting.
 

@@ -25,13 +25,13 @@ not normalized score sum.
 | --- | --- | --- | --- |
 | `bench/quality-questions-100.json` | yes | 100 queries, gold URL prefixes (1-5 per query, 65 en / 35 ja) | ground truth |
 | `bench/content-searxng.json` | yes | 20 queries, recorded metasearch list | source |
-| `bench/content-rustxng.json` | yes | 20 queries, recorded metasearch list | source |
+| `bench/content-searx.json` | yes | 20 queries, recorded metasearch list | source |
 | `bench/local-retrieval/development.json` | yes | 40 invented docs, 24 queries | synthetic multi-source |
 | `bench/eval-100-final.json` | yes | 100 queries, recorded merged ranking | single-list re-rank/diversity |
 | `bench/content-exa.json`, `bench/content-tavily.json`, `bench/content-ollama.json` | **no** (`.gitignore:18` - commercial API dumps) | 100 queries each | local-only extension |
 
 Consequence: the only **reproducible-from-a-clean-clone** multi-source provider
-dataset is `providers3` (searxng + rustxng, n = 13). The n = 100 two-provider
+dataset is `providers3` (searxng + searx, n = 13). The n = 100 two-provider
 comparison is possible only where the gitignored dumps exist locally; its raw
 output is stored here but it contains no provider payloads, only per-query ranks
 and the tracked gold URLs. No new third-party data was added and no dump was copied.
@@ -42,7 +42,7 @@ and the tracked gold URLs. No new third-party data was added and no dump was cop
 | --- | --- | --- |
 | `existing` | `ResultContainer::extend` per source + `close(weight_of=1.0, relevance=4.0, authority=8.0)` | as shipped |
 | `rrf60` | `sum 1/(60 + rank)` over sources | per-source lists |
-| `rrf60_weighted` | `sum w_s/(60 + rank)`, `w = {exa 1.0, tavily 1.0, searxng 0.6, rustxng 0.6}`, declared before measuring (merged lists down-weighted because they already double count engine agreement) | per-source lists |
+| `rrf60_weighted` | `sum w_s/(60 + rank)`, `w = {exa 1.0, tavily 1.0, searxng 0.6, searx 0.6}`, declared before measuring (merged lists down-weighted because they already double count engine agreement) | per-source lists |
 | `normsum` | per-list rank-normalised score `(n-rank)/(n-1)`, summed | per-source lists |
 | `existing+diversity`, `rrf60+diversity` | greedy domain reordering of a base ranking: pick `score/(1 + 0.5 * picks_from_host)` | base ranking |
 | `solo:<source>` | one source list, untouched | reference |
@@ -95,7 +95,7 @@ the gitignored dumps out of this worktree.
 Head-to-head: `existing` vs `solo:exa` - 12 queries better, 13 worse, 75 ties.
 `existing` vs `rrf60` - 22 better, 3 worse, 75 ties.
 
-### 5.2 providers4 (exa + tavily + searxng + rustxng, n = 13, local-only dumps)
+### 5.2 providers4 (exa + tavily + searxng + searx, n = 13, local-only dumps)
 
 | strategy | Hit@1 | Hit@5 | Hit@10 | MRR@10 | nDCG@10 | dMRR | p |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -104,7 +104,7 @@ Head-to-head: `existing` vs `solo:exa` - 12 queries better, 13 worse, 75 ties.
 | existing | 0.8462 | 1.0000 | 1.0000 | 0.9231 | 0.8973 | - | - |
 | rrf60_weighted | 0.8462 | 1.0000 | 1.0000 | 0.8974 | 0.8980 | -0.0256 | 0.500 |
 | normsum | 0.8462 | 1.0000 | 1.0000 | 0.9103 | 0.8957 | -0.0128 | 1.000 |
-| solo:rustxng | 0.6154 | 0.9231 | 1.0000 | 0.7321 | 0.7744 | -0.1910 | 0.219 |
+| solo:searx | 0.6154 | 0.9231 | 1.0000 | 0.7321 | 0.7744 | -0.1910 | 0.219 |
 | solo:searxng | 0.6154 | 0.8462 | 0.9231 | 0.7385 | 0.7378 | -0.1846 | 0.375 |
 | solo:tavily | 0.3846 | 0.7692 | 0.9231 | 0.5897 | 0.6785 | -0.3333 | 0.008 |
 
@@ -112,7 +112,7 @@ Head-to-head: `existing` vs `solo:exa` - 12 queries better, 13 worse, 75 ties.
 is worse than plain RRF: down-weighting the two metasearch lists removes useful
 evidence. Reported, not adopted.
 
-### 5.3 providers3 (searxng + rustxng, n = 13, fully repository-reproducible)
+### 5.3 providers3 (searxng + searx, n = 13, fully repository-reproducible)
 
 | strategy | Hit@1 | Hit@5 | Hit@10 | MRR@10 | nDCG@10 | dMRR | p |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -122,7 +122,7 @@ evidence. Reported, not adopted.
 | existing | 0.6923 | 1.0000 | 1.0000 | 0.8333 | 0.8605 | - | - |
 | existing+diversity | 0.6923 | 1.0000 | 1.0000 | 0.8333 | 0.8552 | +0.0000 | 1.000 |
 | rrf60+diversity | 0.8462 | 1.0000 | 1.0000 | 0.8808 | 0.8153 | +0.0474 | 1.000 |
-| solo:rustxng | 0.6154 | 0.9231 | 1.0000 | 0.7321 | 0.7744 | -0.1013 | 0.688 |
+| solo:searx | 0.6154 | 0.9231 | 1.0000 | 0.7321 | 0.7744 | -0.1013 | 0.688 |
 | solo:searxng | 0.6154 | 0.8462 | 0.9231 | 0.7385 | 0.7378 | -0.0949 | 0.625 |
 
 RRF looks better on MRR and worse on nDCG: it lifts the first gold hit but pushes
@@ -199,7 +199,7 @@ claim requires a larger, non-correlated multi-engine recording.
 1. `providers`/`providers4` depend on gitignored commercial dumps; they are local
    evidence, not something a clean clone reproduces.
 2. n = 13 for every 3-4 source dataset; nothing about those rows is significant.
-3. Provider lists are top-10 (exa, tavily) and top-10/top-53 (rustxng, searxng),
+3. Provider lists are top-10 (exa, tavily) and top-10/top-53 (searx, searxng),
    so RRF's k = 60 compresses the whole signal into a narrow score band; k = 1 and
    k = 10 were run to show the conclusion does not depend on k.
 4. `existing` is driven with uniform source weight 1.0; production engine weights

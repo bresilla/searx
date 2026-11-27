@@ -122,7 +122,7 @@ mod tests {
     fn output_child(mode: &str) -> Child {
         Command::new(std::env::current_exe().unwrap())
             .args(["--exact", "fetch::pdf::tests::child_output", "--nocapture"])
-            .env("RUSTXNG_PDF_TEST_CHILD", mode)
+            .env("SEARX_PDF_TEST_CHILD", mode)
             .stdout(Stdio::piped())
             .stderr(Stdio::null())
             .kill_on_drop(true)
@@ -132,7 +132,7 @@ mod tests {
 
     #[test]
     fn child_output() {
-        let Ok(mode) = std::env::var("RUSTXNG_PDF_TEST_CHILD") else {
+        let Ok(mode) = std::env::var("SEARX_PDF_TEST_CHILD") else {
             return;
         };
         if mode == "output" {

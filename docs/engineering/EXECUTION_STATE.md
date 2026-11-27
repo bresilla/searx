@@ -32,7 +32,7 @@
 18. TITLE_BOOST の A/B（3.0 vs 4.0）: 効果なしで不採用、コード復元済み・結果を記録
 19. Phase 5.3 の判断: SDK は作らない（OpenAPI + HTTP クライアントで足りる、D12）
 20. Phase 4.5: 表を Markdown 形式の行として抽出（列の区切り・ヘッダー区切り・パイプのエスケープ・上限つき）とテスト 4 件
-21. Phase 5.1: `rustxng --check-config`（設定読込・エンジン構築・readiness を JSON で出力、ソケットを開かない）と CLI テスト 4 件。`/readyz` と共通の `diagnostics::Readiness` に集約
+21. Phase 5.1: `searx --check-config`（設定読込・エンジン構築・readiness を JSON で出力、ソケットを開かない）と CLI テスト 4 件。`/readyz` と共通の `diagnostics::Readiness` に集約
 22. Phase 4.5: 数式の重複除去（KaTeX の視覚コピー、MathJax の assistive コピーを捨て、MathML の TeX annotation を優先）とテスト 3 件
 23. Phase 5.5: CI に `--check-config`（test ジョブ）と `/readyz`・コンテナ内 `--check-config`（docker ジョブ）の検証を追加。リポジトリ外の作業ディレクトリで同じ主張をローカル検証
 24. Phase 4.5: 表の `<caption>` が消える問題を修正（キャプション行を先頭に出す）+ テスト
@@ -120,7 +120,7 @@ cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
 cargo check --locked --all-targets --no-default-features
-cargo build --release --locked --bin rustxng
+cargo build --release --locked --bin searx
 python3 -m unittest discover -s tools -p "test_*.py"
 python3 tools/check_provider_policy.py
 python3 tools/provider_inventory.py --check
@@ -136,7 +136,7 @@ python3 /tmp/rxng/measure100.py   （clean・ローカル索引・100 問）
 | cargo clippy --locked --all-targets -- -D warnings | 成功 |
 | cargo test --locked --all-targets | 1178 passed / 4 ignored / 0 failed |
 | cargo check --no-default-features --all-targets | 成功 |
-| cargo build --release --bin rustxng | 成功（35,492,584 bytes） |
+| cargo build --release --bin searx | 成功（35,492,584 bytes） |
 | python unittest discover -s tools | 86 tests OK |
 | smoke_agent_setup（cli-port / env-port） | PASS（`/readyz` + MCP stdio を含む）。default-port は 29483 が環境で使用中のためスキップ |
 | check_provider_policy / provider_inventory | 両方成功・一致 |

@@ -1,6 +1,6 @@
-# AIエージェントの情報取得層としてのRustXNG
+# AIエージェントの情報取得層としてのsearx
 
-RustXNGは、エージェントが必要な情報を検索し、出典URLと短い本文を取得するための基盤です。
+searxは、エージェントが必要な情報を検索し、出典URLと短い本文を取得するための基盤です。
 モデルに渡す情報を必要な範囲に絞り、知識の更新を検索で補うことを目指します。
 
 ## 基本の使い方
@@ -10,7 +10,7 @@ RustXNGは、エージェントが必要な情報を検索し、出典URLと短�
 このチェックアウトの既定ポートは29483です。旧版を含む移行手順は[こちら](PORT-MIGRATION.md)です。
 
 ```bash
-SEARXNG_PORT=29483 rustxng --bind 127.0.0.1 --port 29483
+SEARXNG_PORT=29483 searx --bind 127.0.0.1 --port 29483
 # 別のターミナルから
 curl --fail --get 'http://127.0.0.1:29483/search' \
   --data-urlencode 'q=tokio runtime documentation' \

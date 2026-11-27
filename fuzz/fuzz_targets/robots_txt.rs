@@ -9,7 +9,7 @@ use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|data: &[u8]| {
     let body = String::from_utf8_lossy(data);
-    let robots = rustxng::robots::Robots::from_response(200, &body, "rustxng");
+    let robots = searx::robots::Robots::from_response(200, &body, "searx");
     let _ = robots.allowed(&body);
     let _ = robots.crawl_delay();
     let _ = robots.sitemaps();

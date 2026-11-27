@@ -4,7 +4,7 @@
 //! network I/O:
 //!
 //! * bench/quality-questions-100.json              (queries + gold URL lists)
-//! * bench/content-{exa,tavily,searxng,rustxng}.json (recorded provider lists)
+//! * bench/content-{exa,tavily,searxng,searx}.json (recorded provider lists)
 //! * bench/local-retrieval/development.json        (synthetic corpus + queries)
 //! * bench/eval-100-final.json                     (recorded merged ranking)
 //!
@@ -25,8 +25,8 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::io::BufReader;
 use std::path::{Path, PathBuf};
 
-use rustxng::engine::EngineItem;
-use rustxng::results::{ResultContainer, SearchResult, dedup_key, query_terms};
+use searx::engine::EngineItem;
+use searx::results::{ResultContainer, SearchResult, dedup_key, query_terms};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -117,7 +117,7 @@ impl Options {
 // A-priori source weights for weighted RRF.
 //
 // Declared before any measurement, from recorded output shape only: searxng and
-// rustxng are themselves merged multi-engine lists (up to ~50 URLs for searxng),
+// searx are themselves merged multi-engine lists (up to ~50 URLs for searxng),
 // so their tail is noisier and double counts engine agreement; the two
 // single-API providers keep full weight. These are not fitted to the test set.
 fn default_weights() -> BTreeMap<String, f64> {
@@ -125,7 +125,7 @@ fn default_weights() -> BTreeMap<String, f64> {
         ("exa", 1.0),
         ("tavily", 1.0),
         ("searxng", 0.6),
-        ("rustxng", 0.6),
+        ("searx", 0.6),
     ]
     .into_iter()
     .map(|(name, weight)| (name.to_string(), weight))
@@ -1136,11 +1136,11 @@ fn main() {
             "providers4" => provider_dataset(
                 &root,
                 "providers4",
-                &["exa", "tavily", "searxng", "rustxng"],
+                &["exa", "tavily", "searxng", "searx"],
                 &questions,
             ),
             "providers3" => {
-                provider_dataset(&root, "providers3", &["searxng", "rustxng"], &questions)
+                provider_dataset(&root, "providers3", &["searxng", "searx"], &questions)
             }
             "dev40" => dev40_dataset(&root, options.limit),
             "recorded100" => recorded100_dataset(&root, &questions),

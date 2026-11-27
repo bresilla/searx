@@ -1,7 +1,7 @@
 # Explicit paid API profile. Requires EXA_API_KEY or an api_key in an overlay.
 # Selecting Standard never enables this engine merely because a key exists.
 [general]
-instance_name = "RustXNG (API)"
+instance_name = "searx (API)"
 
 [[engines]]
 name = "exaapi"

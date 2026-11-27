@@ -68,7 +68,7 @@
           "delta_ndcg": -0.08612560022210725,
           "losses": 4,
           "sign_test_p": 0.6875,
-          "strategy": "solo:rustxng",
+          "strategy": "solo:searx",
           "ties": 7,
           "wins": 2
         }
@@ -80,7 +80,7 @@
           "sha256": "37e2621a41cc7c20f46bc964e5a0369dade42044e58d753bfe380063eb7383c0"
         },
         {
-          "path": "bench/content-rustxng.json",
+          "path": "bench/content-searx.json",
           "sha256": "c25a4e3eb0c08d0a8335abcef285ed8a3126cb701dd132c82b5e4659822d840c"
         }
       ],
@@ -154,7 +154,7 @@
           "mrr@10": 0.732051282051282,
           "ndcg@10": 0.7743594253862761,
           "queries": 13,
-          "strategy": "solo:rustxng"
+          "strategy": "solo:searx"
         },
         {
           "dataset": "providers3",
@@ -1009,7 +1009,7 @@
           ],
           "id": "en-pg-json",
           "rank": 1,
-          "strategy": "solo:rustxng"
+          "strategy": "solo:searx"
         },
         {
           "dataset": "providers3",
@@ -1018,7 +1018,7 @@
           ],
           "id": "en-mdn-array",
           "rank": 2,
-          "strategy": "solo:rustxng"
+          "strategy": "solo:searx"
         },
         {
           "dataset": "providers3",
@@ -1027,7 +1027,7 @@
           ],
           "id": "en-tokio",
           "rank": 1,
-          "strategy": "solo:rustxng"
+          "strategy": "solo:searx"
         },
         {
           "dataset": "providers3",
@@ -1037,7 +1037,7 @@
           ],
           "id": "en-serde",
           "rank": 3,
-          "strategy": "solo:rustxng"
+          "strategy": "solo:searx"
         },
         {
           "dataset": "providers3",
@@ -1046,7 +1046,7 @@
           ],
           "id": "en-turing",
           "rank": 1,
-          "strategy": "solo:rustxng"
+          "strategy": "solo:searx"
         },
         {
           "dataset": "providers3",
@@ -1055,7 +1055,7 @@
           ],
           "id": "en-attention",
           "rank": 10,
-          "strategy": "solo:rustxng"
+          "strategy": "solo:searx"
         },
         {
           "dataset": "providers3",
@@ -1064,7 +1064,7 @@
           ],
           "id": "en-rust-repo",
           "rank": 1,
-          "strategy": "solo:rustxng"
+          "strategy": "solo:searx"
         },
         {
           "dataset": "providers3",
@@ -1073,7 +1073,7 @@
           ],
           "id": "ja-fuji",
           "rank": 1,
-          "strategy": "solo:rustxng"
+          "strategy": "solo:searx"
         },
         {
           "dataset": "providers3",
@@ -1082,7 +1082,7 @@
           ],
           "id": "ja-genji",
           "rank": 3,
-          "strategy": "solo:rustxng"
+          "strategy": "solo:searx"
         },
         {
           "dataset": "providers3",
@@ -1091,7 +1091,7 @@
           ],
           "id": "ja-tokyo-station",
           "rank": 1,
-          "strategy": "solo:rustxng"
+          "strategy": "solo:searx"
         },
         {
           "dataset": "providers3",
@@ -1100,7 +1100,7 @@
           ],
           "id": "ja-jma",
           "rank": 1,
-          "strategy": "solo:rustxng"
+          "strategy": "solo:searx"
         },
         {
           "dataset": "providers3",
@@ -1109,7 +1109,7 @@
           ],
           "id": "ja-ndl",
           "rank": 4,
-          "strategy": "solo:rustxng"
+          "strategy": "solo:searx"
         },
         {
           "dataset": "providers3",
@@ -1118,12 +1118,12 @@
           ],
           "id": "ja-tokyo-tourism",
           "rank": 1,
-          "strategy": "solo:rustxng"
+          "strategy": "solo:searx"
         }
       ],
       "sources": [
         "searxng",
-        "rustxng"
+        "searx"
       ]
     },
     {
@@ -10108,7 +10108,7 @@
     "rrf_k": 60.0,
     "source_weights": {
       "exa": 1.0,
-      "rustxng": 0.6,
+      "searx": 0.6,
       "searxng": 0.6,
       "tavily": 1.0
     }

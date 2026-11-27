@@ -53,7 +53,7 @@ API系を中心に 38 エンジン（27 モジュール/名前キー）分の利
 - Wikimedia利用規約: 本文はCC BY-SA 4.0等の自由ライセンスで提供され、再利用時の帰属が必要
 - MediaWiki API etiquette: 読み取り専用リクエストにもレート制限がある。連絡先付きの識別可能なUser-Agentが必須で、ブラウザUAの偽装は禁止
 - Wikimedia User-Agentポリシー: 識別できないクライアントは予告なくブロックされ得る
-- RustXNGはWikimedia系宛てに識別可能なUser-Agent (rustxng/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)
+- searxはWikimedia系宛てに識別可能なUser-Agent (searx/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)
 
 ### wikipedia_entities
 
@@ -64,7 +64,7 @@ API系を中心に 38 エンジン（27 モジュール/名前キー）分の利
 - Wikimedia利用規約: 本文はCC BY-SA 4.0等の自由ライセンスで提供され、再利用時の帰属が必要
 - MediaWiki API etiquette: 読み取り専用リクエストにもレート制限がある。連絡先付きの識別可能なUser-Agentが必須で、ブラウザUAの偽装は禁止
 - Wikimedia User-Agentポリシー: 識別できないクライアントは予告なくブロックされ得る
-- RustXNGはWikimedia系宛てに識別可能なUser-Agent (rustxng/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)
+- searxはWikimedia系宛てに識別可能なUser-Agent (searx/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)
 
 ### wikipedia_any
 
@@ -75,7 +75,7 @@ API系を中心に 38 エンジン（27 モジュール/名前キー）分の利
 - Wikimedia利用規約: 本文はCC BY-SA 4.0等の自由ライセンスで提供され、再利用時の帰属が必要
 - MediaWiki API etiquette: 読み取り専用リクエストにもレート制限がある。連絡先付きの識別可能なUser-Agentが必須で、ブラウザUAの偽装は禁止
 - Wikimedia User-Agentポリシー: 識別できないクライアントは予告なくブロックされ得る
-- RustXNGはWikimedia系宛てに識別可能なUser-Agent (rustxng/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)
+- searxはWikimedia系宛てに識別可能なUser-Agent (searx/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)
 
 ### wikidata
 
@@ -86,7 +86,7 @@ API系を中心に 38 エンジン（27 モジュール/名前キー）分の利
 - Wikimedia利用規約: 本文はCC BY-SA 4.0等の自由ライセンスで提供され、再利用時の帰属が必要
 - MediaWiki API etiquette: 読み取り専用リクエストにもレート制限がある。連絡先付きの識別可能なUser-Agentが必須で、ブラウザUAの偽装は禁止
 - Wikimedia User-Agentポリシー: 識別できないクライアントは予告なくブロックされ得る
-- RustXNGはWikimedia系宛てに識別可能なUser-Agent (rustxng/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)
+- searxはWikimedia系宛てに識別可能なUser-Agent (searx/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)
 
 ### wikicommons
 
@@ -97,7 +97,7 @@ API系を中心に 38 エンジン（27 モジュール/名前キー）分の利
 - Wikimedia利用規約: 本文はCC BY-SA 4.0等の自由ライセンスで提供され、再利用時の帰属が必要
 - MediaWiki API etiquette: 読み取り専用リクエストにもレート制限がある。連絡先付きの識別可能なUser-Agentが必須で、ブラウザUAの偽装は禁止
 - Wikimedia User-Agentポリシー: 識別できないクライアントは予告なくブロックされ得る
-- RustXNGはWikimedia系宛てに識別可能なUser-Agent (rustxng/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)
+- searxはWikimedia系宛てに識別可能なUser-Agent (searx/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)
 
 ### mediawiki
 
@@ -107,7 +107,7 @@ API系を中心に 38 エンジン（27 モジュール/名前キー）分の利
 - ドキュメント: https://www.mediawiki.org/wiki/API:Main_page
 - MediaWiki API etiquette: 読み取り専用リクエストにもレート制限がある。連絡先付きの識別可能なUser-Agentが必須で、ブラウザUAの偽装は禁止
 - Wikimedia User-Agentポリシー: 識別できないクライアントは予告なくブロックされ得る
-- RustXNGはWikimedia系宛てに識別可能なUser-Agent (rustxng/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)
+- searxはWikimedia系宛てに識別可能なUser-Agent (searx/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)
 - 第三者MediaWiki (NixOS/Gentoo/Minecraft wiki, FSF directory等) は各サイトの利用規約が別途ある。APIはMediaWiki標準機能だが、サイトごとの確認を推奨
 
 ### github

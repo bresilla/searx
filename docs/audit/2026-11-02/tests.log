@@ -1,6 +1,6 @@
-   Compiling rustxng v0.26.0 (/home/sahen/File/Prog/searxng-rust)
+   Compiling searx v0.26.0 (/home/sahen/File/Prog/searxng-rust)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 22.65s
-     Running unittests src/lib.rs (target/debug/deps/rustxng-305aa12155922851)
+     Running unittests src/lib.rs (target/debug/deps/searx-305aa12155922851)
 
 running 797 tests
 test aggregator::orchestration_tests::engine_budget_is_none_after_the_deadline ... ok
@@ -803,13 +803,13 @@ test web::favicons::tests::private_and_unknown_origins_have_no_favicon_link ... 
 
 test result: ok. 797 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
 
-     Running unittests src/main.rs (target/debug/deps/rustxng-c5b44a7652ed4a31)
+     Running unittests src/main.rs (target/debug/deps/searx-c5b44a7652ed4a31)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests src/bin/rustxng-index.rs (target/debug/deps/rustxng_index-4b0f09857d0e273b)
+     Running unittests src/bin/searx-index.rs (target/debug/deps/searx_index-4b0f09857d0e273b)
 
 running 0 tests
 

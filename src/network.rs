@@ -883,7 +883,7 @@ fn is_retryable(error: &NetworkError) -> bool {
     }
 }
 
-/// Documented API hosts where RustXNG uses its identified User-Agent.
+/// Documented API hosts where searx uses its identified User-Agent.
 const DOCUMENTED_API_SUFFIXES: &[&str] = &[
     "wikipedia.org",
     "wikidata.org",
@@ -934,7 +934,7 @@ pub fn is_documented_api_host(url: &str) -> bool {
 /// The User-Agent of an instance that identifies itself (`identified_ua`).
 pub fn identified_user_agent(contact: &str) -> String {
     let base = format!(
-        "rustxng/{} (+https://github.com/RustXNG/RustXNG",
+        "searx/{} (+https://github.com/bresilla/searx",
         env!("CARGO_PKG_VERSION")
     );
     match contact.trim() {
@@ -948,7 +948,7 @@ pub fn default_user_agent() -> String {
     build_user_agents()
         .into_iter()
         .next()
-        .unwrap_or_else(|| "rustxng".to_string())
+        .unwrap_or_else(|| "searx".to_string())
 }
 
 /// Build the user agent pool like upstream's `data/useragents.json`.
@@ -1530,7 +1530,7 @@ mod tests {
         std::fs::write(file.path(), b"not a certificate").unwrap();
         outgoing.ca_bundle = Some(file.path().to_string_lossy().into_owned());
         assert!(build_client(&outgoing, None, reqwest::redirect::Policy::none(), None).is_err());
-        outgoing.ca_bundle = Some("/nonexistent/rustxng-ca.pem".into());
+        outgoing.ca_bundle = Some("/nonexistent/searx-ca.pem".into());
         assert!(build_client(&outgoing, None, reqwest::redirect::Policy::none(), None).is_err());
         assert!(outgoing.verify);
     }
@@ -1884,7 +1884,7 @@ mod tests {
         });
         let first = network.user_agent();
         assert_eq!(first, network.user_agent());
-        assert!(first.starts_with("rustxng/"), "{first}");
+        assert!(first.starts_with("searx/"), "{first}");
         assert!(first.contains("ops@example.org"));
         assert!(!first.contains("Mozilla"));
         // The default stays the rotating pool.

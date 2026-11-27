@@ -25,7 +25,7 @@ ADR 形式。各決定に「理由」「代替案」「影響」を付ける。�
 
 ## D4: Valkey のキーに名前空間を付け、clear は SCAN で消す
 
-- 決定: すべてのキーを `rustxng:cache:` 配下に置き、`KEYS` ではなく `SCAN`（COUNT 256）で消す。
+- 決定: すべてのキーを `searx:cache:` 配下に置き、`KEYS` ではなく `SCAN`（COUNT 256）で消す。
 - 理由: 旧実装は `KEYS searxng:*` で、実際のキー（SHA-256 hex）と一致せず何も消えなかった。
   `KEYS` は大規模 DB をサーバー側でブロックする。
 - 代替案: 無名キーのまま `SCAN MATCH *`（同居アプリのキーまで消す）。

@@ -11,7 +11,7 @@
   ],
   "archives": [
     {
-      "source": "bench/content-rustxng-raw.json",
+      "source": "bench/content-searx-raw.json",
       "sha256": "129ce4a7a77e283fcae61ec26f88ce4bf97906bf0d9d792d184132166ef8efb0",
       "legacy_recomputed": {
         "questions": 6,
@@ -30,7 +30,7 @@
       "changed_rows": []
     },
     {
-      "source": "bench/content-rustxng.json",
+      "source": "bench/content-searx.json",
       "sha256": "c25a4e3eb0c08d0a8335abcef285ed8a3126cb701dd132c82b5e4659822d840c",
       "legacy_recomputed": {
         "questions": 20,

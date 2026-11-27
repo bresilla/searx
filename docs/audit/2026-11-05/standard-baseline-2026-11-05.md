@@ -6,8 +6,8 @@
 
 ## 方法
 
-- ベース: merge b986b79（v0.28.0系 origin/main 取り込み済み）+ 作業ツリーのバイナリ（RustXNG 0.28.0、PR 1〜3込み）
-- 変更前構成: settings.toml のコピーで11系統の disabled = true を disabled = false に明示した --config オーバレイ（/tmp/rustxng-baseline-settings.toml、有効エンジン119）。変更後は108
+- ベース: merge b986b79（v0.28.0系 origin/main 取り込み済み）+ 作業ツリーのバイナリ（searx 0.28.0、PR 1〜3込み）
+- 変更前構成: settings.toml のコピーで11系統の disabled = true を disabled = false に明示した --config オーバレイ（/tmp/searx-baseline-settings.toml、有効エンジン119）。変更後は108
   - 補足: 設定マージは「キーが無い場合は既定値が残る」ため、無効化行の削除では戻らず disabled = false の明示が必要だった
 - サーバ: 変更前 127.0.0.1:29836 / 変更後 127.0.0.1:29835（Codexが実施）
 - 質問セット: bench/quality-questions-100.json、--delay 1.1、同一バイナリ・同一ローカル索引（index-docs / index-wikipedia）
@@ -38,7 +38,7 @@
 
 ## ファイル
 
-- 変更前: docs/audit/2026-11-05/rustxng-standard-quality-before.json
-- 変更後（旧バイナリ）: docs/audit/2026-11-05/rustxng-standard-quality-after.json（Codex測定）
-- 変更後（新バイナリ）: /tmp/rustxng-standard-quality-final.json（Codex測定）
+- 変更前: docs/audit/2026-11-05/searx-standard-quality-before.json
+- 変更後（旧バイナリ）: docs/audit/2026-11-05/searx-standard-quality-after.json（Codex測定）
+- 変更後（新バイナリ）: /tmp/searx-standard-quality-final.json（Codex測定）
 - SealQA 254問のbefore/after: docs/audit/2026-11-05/sealqa-baseline-2026-11-05.md

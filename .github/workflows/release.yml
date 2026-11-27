@@ -206,7 +206,7 @@ jobs:
           import hashlib, os, shutil
           from pathlib import Path
           target, artifact, tag = (os.environ[key] for key in ('TARGET', 'ARTIFACT', 'RELEASE_TAG'))
-          name = f'rustxng-{tag}-{target}' + ('.exe' if artifact.endswith('.exe') else '')
+          name = f'searx-{tag}-{target}' + ('.exe' if artifact.endswith('.exe') else '')
           Path('dist').mkdir(exist_ok=True)
           path = Path('dist') / name
           shutil.copyfile(Path('source/target') / target / 'release' / artifact, path)
@@ -282,7 +282,7 @@ jobs:
               echo 'Release is published but has no assets; staging the built assets.' >&2
             fi
           else
-            gh release create "$RELEASE_TAG" --draft --target "$SOURCE_SHA" --title "RustXNG $RELEASE_TAG" --notes-file "$RUNNER_TEMP/notes.md"
+            gh release create "$RELEASE_TAG" --draft --target "$SOURCE_SHA" --title "searx $RELEASE_TAG" --notes-file "$RUNNER_TEMP/notes.md"
           fi
           # Rebuilds can replace draft bytes; published bytes are never overwritten.
           gh release edit "$RELEASE_TAG" --target "$SOURCE_SHA" --notes-file "$RUNNER_TEMP/notes.md"

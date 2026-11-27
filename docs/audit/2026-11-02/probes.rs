@@ -2,10 +2,10 @@
 use axum::body::Body;
 use axum::http::{Request, header};
 use axum::{Router, routing::get};
-use rustxng::engine::EngineRequest;
-use rustxng::network::Network;
-use rustxng::web::{AppState, image_proxy::is_public_url, router};
-use rustxng::{Searcher, Settings};
+use searx::engine::EngineRequest;
+use searx::network::Network;
+use searx::web::{AppState, image_proxy::is_public_url, router};
+use searx::{Searcher, Settings};
 use std::time::Duration;
 use tower::ServiceExt;
 
@@ -76,7 +76,7 @@ async fn cache_reuses_response_across_cookie_values() {
     );
     let base = server(app).await;
     let network = Network::from_settings(&Settings::defaults()).unwrap();
-    let cache = rustxng::cache::Cache::default();
+    let cache = searx::cache::Cache::default();
     let mut first = EngineRequest::get(format!("{base}/"));
     first.cookies = vec![("safe".into(), "strict".into())];
     let mut second = first.clone();
@@ -111,10 +111,10 @@ async fn infinite_timeout_panics_in_public_handler() {
 #[test]
 fn javascript_url_survives_common_url_helpers() {
     let url =
-        rustxng::engine::util::absolute_url("JaVaScRiPt:alert(1)", "https://example.com").unwrap();
+        searx::engine::util::absolute_url("JaVaScRiPt:alert(1)", "https://example.com").unwrap();
     assert_eq!(url, "javascript:alert(1)");
     assert_eq!(
-        rustxng::results::unwrap_redirect(&url).as_deref(),
+        searx::results::unwrap_redirect(&url).as_deref(),
         Some("javascript:alert(1)")
     );
 }
@@ -123,7 +123,7 @@ fn javascript_url_survives_common_url_helpers() {
 async fn research_bypasses_enabled_limiter() {
     let mut settings = Settings::defaults();
     settings.engines.clear();
-    settings.server.limiter = rustxng::settings::LimiterSettings::Enabled(true);
+    settings.server.limiter = searx::settings::LimiterSettings::Enabled(true);
     settings.server.limiter_max = 1;
     let app = router(AppState::new(Searcher::new(settings).unwrap()));
     for _ in 0..2 {
@@ -181,7 +181,7 @@ async fn javascript_result_reaches_html_link() {
     }));
     let base = server(upstream).await;
     let mut settings = Settings::defaults();
-    let mut config = rustxng::settings::EngineConfig::new("mwmbl", "mwmbl", "mwm", &["general"]);
+    let mut config = searx::settings::EngineConfig::new("mwmbl", "mwmbl", "mwm", &["general"]);
     config.base_url = Some(format!("{base}/api/v1"));
     settings.engines = vec![config];
     let app = router(AppState::new(Searcher::new(settings).unwrap()));

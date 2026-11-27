@@ -4,10 +4,10 @@ use std::time::Duration;
 
 use axum::{Router, routing::get};
 use futures::future::join_all;
-use rustxng::cache::Cache;
-use rustxng::engine::EngineRequest;
-use rustxng::network::{Network, NetworkError};
-use rustxng::settings::Settings;
+use searx::cache::Cache;
+use searx::engine::EngineRequest;
+use searx::network::{Network, NetworkError};
+use searx::settings::Settings;
 
 async fn serve(app: Router) -> (String, tokio::task::JoinHandle<()>) {
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();

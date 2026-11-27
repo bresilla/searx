@@ -1,4 +1,4 @@
-# ROADMAP — RustXNG maturation
+# ROADMAP — searx maturation
 
 基準日: 2026-11-16 / 基準コミット: f7639ce (v0.31.2)
 

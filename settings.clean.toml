@@ -1,9 +1,9 @@
-# RustXNG "clean" profile: no external search at all.
+# searx "clean" profile: no external search at all.
 #
-#   rustxng --profile clean         (built into the binary)
+#   searx --profile clean         (built into the binary)
 #
 # The only sources are our own indexes, and both are built ahead of time:
-#   - the crawl index (robots.txt-compliant, built with `rustxng-index crawl`)
+#   - the crawl index (robots.txt-compliant, built with `searx-index crawl`)
 #   - the Wikipedia dump index (built from the official dump)
 # At runtime this profile reaches no search provider and works offline.
 # Build the indexes first (docs/LOCAL-INDEX.md, docs/WIKIPEDIA-INDEX.md); a
@@ -16,7 +16,7 @@
 use_default_settings = false
 
 [general]
-instance_name = "RustXNG (clean)"
+instance_name = "searx (clean)"
 
 [search]
 # No external search runs: the local indexes are the only sources.

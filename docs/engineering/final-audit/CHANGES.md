@@ -4,7 +4,7 @@
 
 | ファイル | 変更 | 理由 |
 | --- | --- | --- |
-| src/cache.rs | Valkey キーの `rustxng:cache:` 名前空間、`SCAN`+`DEL` による clear、RESP 応答を生で扱う `raw_command` | 旧 clear は実際のキーと一致せず何も消えなかった。`KEYS` は大規模 DB をブロックする |
+| src/cache.rs | Valkey キーの `searx:cache:` 名前空間、`SCAN`+`DEL` による clear、RESP 応答を生で扱う `raw_command` | 旧 clear は実際のキーと一致せず何も消えなかった。`KEYS` は大規模 DB をブロックする |
 | src/network.rs | `proxies` を scheme 別（all/http/https）に登録、未知キーは Build エラー。メディア取得に Semaphore=4 と期限付きスロット取得 | 全キーを `Proxy::all` で登録していたため BTreeMap 先頭が全通信を奪っていた。メディアは 1 件 8MiB を保持する |
 | src/aggregator.rs | `raw_content_limit` を 1..=10 にクランプ | 本文 4MiB × N を同時保持できた |
 | src/settings.rs | `research.deadline`（120）、`research.max_concurrency`（2） | /research の全体期限と同時実行上限 |

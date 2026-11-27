@@ -1,7 +1,7 @@
 # Optional JavaScript page renderer
 
 This helper lets HTTP `include_raw_content=1` and MCP `read_page` extract text
-after page scripts run. It is disabled by default. RustXNG continues to fetch
+after page scripts run. It is disabled by default. searx continues to fetch
 pages directly unless `search.page_renderer_command` is configured.
 
 ## Install
@@ -17,14 +17,14 @@ npm run install-browser
 
 Linux installations may also need `npx playwright install-deps firefox`.
 Run the helper as an unprivileged user with Firefox's sandbox enabled.
-The standard RustXNG container does not include Node.js or Firefox; install the
+The standard searx container does not include Node.js or Firefox; install the
 helper and browser in your deployment before enabling this setting.
 
-Use absolute paths when RustXNG runs from another directory:
+Use absolute paths when searx runs from another directory:
 
 ```toml
 [search]
-page_renderer_command = ["node", "/opt/RustXNG/tools/page-renderer/render.cjs"]
+page_renderer_command = ["node", "/opt/searx/tools/page-renderer/render.cjs"]
 raw_content_chars = 20000
 ```
 
@@ -45,7 +45,7 @@ download. Process and profile cleanup can take up to 8 additional seconds after
 cancellation or the deadline. A fresh browser is closed after each page, and no
 more than four renderers run concurrently.
 
-RustXNG fetches each intercepted resource through its public-address resolver
+searx fetches each intercepted resource through its public-address resolver
 and bounded HTTP client. Resources are limited to 64 requests, 4 MiB per
 resource, and 16 MiB in total. Initial and rendered HTML are limited to 4 MiB.
 Transfer and output limits do not bound the browser's JavaScript heap or total
@@ -60,10 +60,10 @@ not covered by those API hooks still encounters the rejecting proxy.
 POST requests and redirected subresources fail the render. The initial page's
 HTTP redirects remain supported. Login sessions, interactive authentication,
 WebSockets, and service-worker applications are unsupported. An explicit
-`accept_language` page preference is applied by RustXNG to all guarded GET/HEAD
+`accept_language` page preference is applied by searx to all guarded GET/HEAD
 resources, including other origins. Browser cookies and arbitrary request headers
 are not forwarded; `navigator.language` is unchanged. Unsupported methods or
-resources rejected by RustXNG cause a retrieval error.
+resources rejected by searx cause a retrieval error.
 
 ## Verify
 
@@ -76,7 +76,7 @@ canaries. They cover external scripts, JSON fetches, workers, Japanese content
 beyond 8,000 characters, rejected requests, UTF-8 output bounds, and shutdown.
 No external page is requested by the tests.
 
-The helper communicates with RustXNG using JSON lines on standard input/output.
+The helper communicates with searx using JSON lines on standard input/output.
 Its first input is `{url, html, content_type, max_bytes}`. `content_type` is
 `text/html` (the default) or `application/xhtml+xml`, preserving the page's parser.
 It sends resource requests as

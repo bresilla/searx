@@ -62,7 +62,7 @@ class RestartInstanceTests(unittest.TestCase):
     def test_a_missing_binary_is_rejected_before_anything_starts(self):
         with self.assertRaises(ValueError) as caught:
             eval_quality.restart_instance(
-                "/nonexistent/rustxng", 8905, "http://127.0.0.1:8905"
+                "/nonexistent/searx", 8905, "http://127.0.0.1:8905"
             )
         self.assertIn("not found", str(caught.exception))
 

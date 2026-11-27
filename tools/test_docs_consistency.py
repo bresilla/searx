@@ -67,8 +67,8 @@ class DocumentationConsistencyTests(unittest.TestCase):
                 self.assertIn("docs/CLEAN-PROFILE.md", readme)
 
         clean = (ROOT / "docs/CLEAN-PROFILE.md").read_text(encoding="utf-8")
-        self.assertIn("rustxng-wikidump", clean)
-        self.assertNotIn("rustxng-index wiki", clean)
+        self.assertIn("searx-wikidump", clean)
+        self.assertNotIn("searx-index wiki", clean)
         self.assertIn("外部エンジン 0", clean)
 
     def test_compatibility_does_not_advertise_old_default_engine_count(self) -> None:
@@ -104,7 +104,7 @@ class DocumentationConsistencyTests(unittest.TestCase):
             readme = (ROOT / filename).read_text(encoding="utf-8")
             self.assertIn("static/logo-wordmark.png", readme, filename)
             self.assertIn("static/logo-wordmark-light.png", readme, filename)
-            self.assertIn('alt="RustXNG"', readme, filename)
+            self.assertIn('alt="searx"', readme, filename)
 
 
 if __name__ == "__main__":

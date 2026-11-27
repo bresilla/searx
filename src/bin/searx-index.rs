@@ -1,12 +1,12 @@
 //! Crawl a seed list into the local index, and query it from the terminal.
 //!
-//!   rustxng-index crawl --seeds seeds.txt --out ./index-data --max-pages 2000
+//!   searx-index crawl --seeds seeds.txt --out ./index-data --max-pages 2000
 //!       [--sitemaps] [--within-seed-path] [--skip-indexed] [--max-per-host N] [--workers N]
 //!       [--since RFC3339] [--prune-missing [--scope PREFIX] [--dry-run]]
-//!   rustxng-index crawl --plan crawl-plan.toml --out ./index-data [--due]
-//!   rustxng-index search --index ./index-data "tokio runtime"
-//!   rustxng-index stats --index ./index-data
-//!   rustxng-index schedule --index ./index-data
+//!   searx-index crawl --plan crawl-plan.toml --out ./index-data [--due]
+//!   searx-index search --index ./index-data "tokio runtime"
+//!   searx-index stats --index ./index-data
+//!   searx-index schedule --index ./index-data
 //!
 //! Requests stay on the seed sites, obey robots and page directives, and share
 //! per-host pacing. Downloads, pending URLs, and sitemap traversal are bounded.
@@ -27,10 +27,10 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Condvar, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
-use rustxng::crawl::{self, Directives};
-use rustxng::localindex::schedule::{self, CrawlPlan, PlannedSite, Schedule};
-use rustxng::localindex::{LocalIndex, Page, has_cjk};
-use rustxng::robots::Robots;
+use searx::crawl::{self, Directives};
+use searx::localindex::schedule::{self, CrawlPlan, PlannedSite, Schedule};
+use searx::localindex::{LocalIndex, Page, has_cjk};
+use searx::robots::Robots;
 use scraper::{Html, Selector};
 
 /// Skip files that are not pages.
@@ -53,7 +53,7 @@ const MAX_BACKOFF: Duration = Duration::from_secs(300);
 
 fn usage() {
     println!(
-        "usage: rustxng-index <crawl|search|stats|schedule> [options]
+        "usage: searx-index <crawl|search|stats|schedule> [options]
 
 crawl
   --seeds FILE            seed URLs, one per line (required without --plan)
@@ -401,7 +401,7 @@ fn bare_host(host: &str) -> &str {
 }
 
 fn build_client(contact: &str) -> Result<reqwest::blocking::Client, String> {
-    rustxng::fetch::public_blocking_client(&crawl::user_agent(contact))
+    searx::fetch::public_blocking_client(&crawl::user_agent(contact))
 }
 
 fn same_site(source: &url::Url, target: &url::Url) -> bool {
@@ -740,7 +740,7 @@ impl Crawl {
     ) -> Result<reqwest::blocking::Response, FetchError> {
         let original = url.clone();
         for hop in 0..=MAX_REDIRECTS {
-            if !rustxng::fetch::is_fetchable(&url)
+            if !searx::fetch::is_fetchable(&url)
                 || !same_site(&original, &url)
                 || (resource == Resource::Page && !self.in_scope(url.as_str()))
             {
@@ -810,7 +810,7 @@ fn sitemap_urls(
         };
         if scheduled.len() < options.max_sitemaps
             && same_site(seed, &url)
-            && rustxng::fetch::is_fetchable(&url)
+            && searx::fetch::is_fetchable(&url)
             && scheduled.insert(location)
         {
             pending.push_back((url, 0));
@@ -836,7 +836,7 @@ fn sitemap_urls(
             let Ok(url) = url::Url::parse(&location) else {
                 continue;
             };
-            if !same_site(seed, &url) || !rustxng::fetch::is_fetchable(&url) {
+            if !same_site(seed, &url) || !searx::fetch::is_fetchable(&url) {
                 continue;
             }
             if is_index {
@@ -930,7 +930,7 @@ fn read_seeds(path: &Path) -> Result<Vec<String>, String> {
         }
         if let Some(url) = crawl::normalize_url(line) {
             let parsed = url::Url::parse(&url).map_err(|error| error.to_string())?;
-            if !rustxng::fetch::is_fetchable(&parsed) {
+            if !searx::fetch::is_fetchable(&parsed) {
                 return Err(format!("seed is not a public HTTP(S) URL: {url}"));
             }
             seeds.push(url);
@@ -1619,7 +1619,7 @@ fn fetch(
             .filter(|link| {
                 url::Url::parse(link)
                     .map(|target| {
-                        same_site(&base, &target) && rustxng::fetch::is_fetchable(&target)
+                        same_site(&base, &target) && searx::fetch::is_fetchable(&target)
                     })
                     .unwrap_or(false)
             })
@@ -1635,7 +1635,7 @@ fn fetch(
         };
     }
     let title = page_title(&html);
-    let text = rustxng::content::main_text_limited(&html, 20_000);
+    let text = searx::content::main_text_limited(&html, 20_000);
     if title.is_empty() && text.is_empty() {
         return Fetch::Links(found);
     }
@@ -2926,7 +2926,7 @@ mod tests {
         );
         for (path, agent) in requests.iter() {
             assert!(
-                agent.starts_with("rustxng-index/") && agent.contains("ops@example.org"),
+                agent.starts_with("searx-index/") && agent.contains("ops@example.org"),
                 "{path} was fetched as {agent:?}"
             );
         }

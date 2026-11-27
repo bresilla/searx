@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure search and per-engine latency against a running rustxng instance.
+"""Measure search and per-engine latency against a running searx instance.
 
 Every request asks /search?format=json&full=1 and appends a unique suffix to
 the query. The response cache is keyed by the request, so the suffix forces a
@@ -29,7 +29,7 @@ from pathlib import Path
 
 DEFAULT_BASE_URL = "http://127.0.0.1:29483"
 DEFAULT_QUERIES = Path(__file__).resolve().parent.parent / "bench" / "queries.txt"
-USER_AGENT = "rustxng-latency-bench/1.0"
+USER_AGENT = "searx-latency-bench/1.0"
 FORMAT = "json"
 
 
@@ -104,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--base-url", default=DEFAULT_BASE_URL, help="running rustxng base URL")
+    parser.add_argument("--base-url", default=DEFAULT_BASE_URL, help="running searx base URL")
     parser.add_argument("--queries", default=str(DEFAULT_QUERIES), help="query list, one per line")
     parser.add_argument(
         "--requests", type=int, default=5, help="total number of requests (default: 5)"

@@ -1,4 +1,4 @@
-# Contributing to RustXNG
+# Contributing to searx
 
 Bug reports, documentation, benchmarks, reviews, and code are welcome. 日本語・Englishどちらでも参加できます。
 You do not need repository access to contribute: fork the repository and open a PR.
@@ -7,9 +7,9 @@ The [documentation index](docs/README.md) lists the guides by purpose; design de
 
 ## Choose the right place
 
-- Reproducible bug or scoped feature: [Issues](https://github.com/RustXNG/RustXNG/issues).
-- Usage questions, exploratory ideas, or sharing an integration: [Discussions](https://github.com/RustXNG/RustXNG/discussions).
-- Security vulnerability: [private reporting](https://github.com/RustXNG/RustXNG/security/advisories/new), following [SECURITY.md](SECURITY.md).
+- Reproducible bug or scoped feature: [Issues](https://github.com/bresilla/searx/issues).
+- Usage questions, exploratory ideas, or sharing an integration: [Discussions](https://github.com/bresilla/searx/discussions).
+- Security vulnerability: [private reporting](https://github.com/bresilla/searx/security/advisories/new), following [SECURITY.md](SECURITY.md).
 - Maintainer participation: the dedicated Issue form. An application does not grant access automatically.
 
 Read existing Issues/PRs before starting. Large API, ranking, networking, and architecture changes should have an agreed
@@ -22,8 +22,8 @@ Use stable Rust (minimum 1.89 for the current lockfile) and a C build toolchain.
 PDF tests also require Poppler (`pdftotext`) and Japanese CMap data; see [page extraction requirements](README.md#use-from-an-ai-agent).
 
 ```bash
-git clone https://github.com/RustXNG/RustXNG.git
-cd RustXNG
+git clone https://github.com/bresilla/searx.git
+cd searx
 cargo test --all-targets
 ```
 
@@ -46,10 +46,10 @@ npx --yes markdownlint-cli2 "*.md" "docs/*.md"
 cargo fmt --all --check
 cargo clippy --all-targets -- -D warnings
 cargo test --all-targets
-python3 tools/smoke_agent_setup.py --binary target/debug/rustxng
+python3 tools/smoke_agent_setup.py --binary target/debug/searx
 ```
 
-Build the server with `cargo build --locked --bin rustxng` before running the setup smoke tool.
+Build the server with `cargo build --locked --bin searx` before running the setup smoke tool.
 It uses local fake responses, not live upstream search. CI additionally checks Linux/macOS/Windows,
 `--no-default-features`, Rust 1.89, and the container.
 Do not claim a check passed if it was not run. State the command, toolchain and limitation clearly.

@@ -1,27 +1,27 @@
-# RustXNG
+# searx
 
 [English](README.md) · [日本語](README.ja.md)
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="static/logo-wordmark-light.png">
-    <img src="static/logo-wordmark.png" alt="RustXNG" width="440">
+    <img src="static/logo-wordmark.png" alt="searx" width="440">
   </picture>
 </p>
 
-RustXNG는 [SearXNG](https://github.com/searxng/searxng)를 바탕으로 만든 Rust 기반 셀프 호스팅 메타 검색 엔진입니다. 여러 외부 검색 제공자의 결과를 합치고, JSON API와 MCP를 통해 AI 에이전트가 검색 결과와 페이지 본문을 사용할 수 있게 합니다.
+searx는 [SearXNG](https://github.com/searxng/searxng)를 바탕으로 만든 Rust 기반 셀프 호스팅 메타 검색 엔진입니다. 여러 외부 검색 제공자의 결과를 합치고, JSON API와 MCP를 통해 AI 에이전트가 검색 결과와 페이지 본문을 사용할 수 있게 합니다.
 
-웹 전체를 자체적으로 크롤링하거나 대규모 검색 색인을 운영하지는 않습니다. `rustxng-index`로 선택한 사이트의 로컬 색인을 추가하거나 Wikipedia 공식 덤프를 별도로 색인할 수 있습니다.
+웹 전체를 자체적으로 크롤링하거나 대규모 검색 색인을 운영하지는 않습니다. `searx-index`로 선택한 사이트의 로컬 색인을 추가하거나 Wikipedia 공식 덤프를 별도로 색인할 수 있습니다.
 
 ## 빠른 시작
 
-[Releases](https://github.com/RustXNG/RustXNG/releases)에서 운영체제에 맞는 바이너리를 받을 수 있습니다. 실행 전에 함께 배포된 SHA-256 체크섬을 확인하세요.
+[Releases](https://github.com/bresilla/searx/releases)에서 운영체제에 맞는 바이너리를 받을 수 있습니다. 실행 전에 함께 배포된 SHA-256 체크섬을 확인하세요.
 
 Cargo로 설치하려면 다음 명령을 실행합니다.
 
 <!-- x-release-please-start-version -->
 ```bash
-cargo install --git https://github.com/RustXNG/RustXNG.git --tag v0.32.0 --locked
+cargo install --git https://github.com/bresilla/searx.git --tag v0.32.0 --locked
 ```
 <!-- x-release-please-end -->
 
@@ -30,7 +30,7 @@ cargo install --git https://github.com/RustXNG/RustXNG.git --tag v0.32.0 --locke
 로컬 서버를 시작합니다.
 
 ```bash
-rustxng --bind 127.0.0.1 --port 29483
+searx --bind 127.0.0.1 --port 29483
 ```
 
 다른 터미널에서 검색합니다.
@@ -52,7 +52,7 @@ curl --fail --get 'http://127.0.0.1:29483/search' \
 내장 MCP 서버를 시작합니다.
 
 ```bash
-rustxng mcp
+searx mcp
 ```
 
 MCP는 읽기 전용 도구 두 개를 제공합니다.
@@ -78,13 +78,13 @@ Standard에 포함된 검색원은 문서화된 API·RSS·JSON 엔드포인트�
 
 | 프로필 | 명령 | 검색 원천 |
 | --- | --- | --- |
-| Standard | `rustxng` | 엔드포인트·사용 조건을 기록한 키 없는 항목 34개와 로컬 색인 |
-| Clean | `rustxng --profile clean` | 미리 만든 크롤 및 Wikipedia 덤프 색인만 검색. 외부 검색 제공자에 요청하지 않음 |
-| Full | `rustxng --profile full` | 자동 접근 제한 또는 허가가 확인되지 않은 HTML 검색 제공자도 포함. 유료 Exa Search도 추가(`EXA_API_KEY`가 없으면 시작 시 건너뜀) |
+| Standard | `searx` | 엔드포인트·사용 조건을 기록한 키 없는 항목 34개와 로컬 색인 |
+| Clean | `searx --profile clean` | 미리 만든 크롤 및 Wikipedia 덤프 색인만 검색. 외부 검색 제공자에 요청하지 않음 |
+| Full | `searx --profile full` | 자동 접근 제한 또는 허가가 확인되지 않은 HTML 검색 제공자도 포함. 유료 Exa Search도 추가(`EXA_API_KEY`가 없으면 시작 시 건너뜀) |
 
 **Full을 사용해도 제공자 약관을 우회할 수 없습니다.** 필요한 허가를 확인하지 못한 제공자는 활성화하지 마세요. 개인용 서버도 이용 약관을 따라야 합니다. Clean 프로필 역시 법적 적합성을 보증하지 않습니다.
 
-MCP에서도 `rustxng mcp --profile clean`처럼 선택할 수 있습니다. Standard와 Full은 활성화된 외부 제공자에게 검색어를 보냅니다. Clean은 로컬 색인만 검색하지만 본문 가져오기 같은 네트워크 기능을 명시적으로 요청하면 외부 통신이 발생할 수 있습니다. Full의 Exa 통합은 유료이며 API 키가 있다는 이유만으로 Standard에서 활성화되지 않습니다.
+MCP에서도 `searx mcp --profile clean`처럼 선택할 수 있습니다. Standard와 Full은 활성화된 외부 제공자에게 검색어를 보냅니다. Clean은 로컬 색인만 검색하지만 본문 가져오기 같은 네트워크 기능을 명시적으로 요청하면 외부 통신이 발생할 수 있습니다. Full의 Exa 통합은 유료이며 API 키가 있다는 이유만으로 Standard에서 활성화되지 않습니다.
 
 Standard는 미검토 검색 제공자를 기본 비활성화합니다. 다만 검토는 기록된 검색 용도에 한정되며 상업적 이용, 원문 저장 및 재배포, 이용량 제한까지 일괄 허가하는 것은 아닙니다. [제공자별 조건](docs/PROVIDERS.md)과 [측정 기록](docs/ISSUE-RESOLUTION-2026-11-05.md)을 참고하세요.
 
@@ -94,7 +94,7 @@ Docker로 실행할 수도 있습니다.
 
 ```bash
 docker run --rm -p 127.0.0.1:29483:29483 \
-  -e SEARXNG_PORT=29483 ghcr.io/sahenjp/rustxng:latest \
+  -e SEARXNG_PORT=29483 ghcr.io/bresilla/searx:latest \
   --bind 0.0.0.0 --port 29483
 ```
 
@@ -108,12 +108,12 @@ idle_timeout = 600
 ```
 
 ```bash
-rustxng --config my-settings.toml
+searx --config my-settings.toml
 ```
 
 사용자 설정은 선택한 프로필 위에 적용됩니다. 의도하지 않은 검색 제공자 변경을 피하려면 전체 기본 설정을 복사하지 마세요.
 
-`rustxng --check-config`는 프로필과 설정을 읽고 엔진을 구성한 뒤 `{"profile", "ready", "engines", "local_index", "reasons", "warnings"}`를 출력하며(`warnings`는 `search.max_page = 0`처럼 유효하지만 의도와 다를 수 있는 설정을 알려 줍니다), 포트를 열지 않고 종료합니다. `rustxng --check-update`로 업데이트를 확인하고, 지원되는 바이너리 설치에서는 `rustxng --update`를 사용할 수 있습니다. 컨테이너나 패키지 관리자로 설치했다면 원래의 업데이트 방법을 사용하세요.
+`searx --check-config`는 프로필과 설정을 읽고 엔진을 구성한 뒤 `{"profile", "ready", "engines", "local_index", "reasons", "warnings"}`를 출력하며(`warnings`는 `search.max_page = 0`처럼 유효하지만 의도와 다를 수 있는 설정을 알려 줍니다), 포트를 열지 않고 종료합니다. `searx --check-update`로 업데이트를 확인하고, 지원되는 바이너리 설치에서는 `searx --update`를 사용할 수 있습니다. 컨테이너나 패키지 관리자로 설치했다면 원래의 업데이트 방법을 사용하세요.
 
 `/healthz`는 프로세스 상태만 확인합니다. `/readyz`는 검색 소스가 구성되어 있는지(`engines`, `local_index`)를 보고하며, 페이지는 제공되지만 검색은 불가능한 구성에서는 503을 반환합니다. 두 엔드포인트 모두 외부 프로바이더에 질의하지 않습니다. 실제 검색 가능 여부는 JSON 검색으로 검증하세요. 실행 통계는 `/stats`와 `/metrics`에서 볼 수 있습니다. 프로세스는 `SIGTERM`과 Ctrl-C에서 안전하게 종료되어 처리 중인 요청을 마치고 멈춥니다.
 
@@ -125,7 +125,7 @@ rustxng --config my-settings.toml
 
 모든 수치는 개발자 한 명의 환경에서 측정한 자체 보고 값입니다. 장비나 네트워크가 달라지면 결과도 달라지므로, 수치를 신뢰하기 전에 [docs/BENCHMARK.md](docs/BENCHMARK.md)의 절차로 직접 재측정하세요.
 
-Exa나 Tavily와의 비교에는 구조적 차이도 있습니다. RustXNG는 여러 독립 검색원의 결과를 하나의 순위 목록으로 합치는 메타 검색이고, 두 API는 단일 색인의 결과를 반환합니다. 병합 자체가 적중률을 올리므로 측정된 격차가 검색원별 품질 차이를 그대로 뜨지는 않습니다. 이 수치는 공학 기록으로 읽고 승부의 결론으로 쓰지 마세요.
+Exa나 Tavily와의 비교에는 구조적 차이도 있습니다. searx는 여러 독립 검색원의 결과를 하나의 순위 목록으로 합치는 메타 검색이고, 두 API는 단일 색인의 결과를 반환합니다. 병합 자체가 적중률을 올리므로 측정된 격차가 검색원별 품질 차이를 그대로 뜨지는 않습니다. 이 수치는 공학 기록으로 읽고 승부의 결론으로 쓰지 마세요.
 
 ## 문서
 
@@ -137,6 +137,6 @@ Exa나 Tavily와의 비교에는 구조적 차이도 있습니다. RustXNG는 �
 
 ## 기여와 라이선스
 
-버그 제보와 제안은 [Issues](https://github.com/RustXNG/RustXNG/issues), [Discussions](https://github.com/RustXNG/RustXNG/discussions)에서 받습니다. 풀 리퀘스트도 환영합니다. 자세한 내용은 [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [MAINTAINERS.md](MAINTAINERS.md)를 참고하세요.
+버그 제보와 제안은 [Issues](https://github.com/bresilla/searx/issues), [Discussions](https://github.com/bresilla/searx/discussions)에서 받습니다. 풀 리퀘스트도 환영합니다. 자세한 내용은 [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [MAINTAINERS.md](MAINTAINERS.md)를 참고하세요.
 
-RustXNG는 [AGPL-3.0-or-later](LICENSE) 라이선스로 제공됩니다. SearXNG와 외부 기여자에 대한 출처 표시는 [NOTICE](NOTICE)에 기록되어 있습니다. 코드 라이선스가 외부 검색 제공자의 데이터를 수집하거나 재배포할 권한까지 부여하는 것은 아닙니다.
+searx는 [AGPL-3.0-or-later](LICENSE) 라이선스로 제공됩니다. SearXNG와 외부 기여자에 대한 출처 표시는 [NOTICE](NOTICE)에 기록되어 있습니다. 코드 라이선스가 외부 검색 제공자의 데이터를 수집하거나 재배포할 권한까지 부여하는 것은 아닙니다.

@@ -218,7 +218,7 @@
         "Wikimedia利用規約: 本文はCC BY-SA 4.0等の自由ライセンスで提供され、再利用時の帰属が必要",
         "MediaWiki API etiquette: 読み取り専用リクエストにもレート制限がある。連絡先付きの識別可能なUser-Agentが必須で、ブラウザUAの偽装は禁止",
         "Wikimedia User-Agentポリシー: 識別できないクライアントは予告なくブロックされ得る",
-        "RustXNGはWikimedia系宛てに識別可能なUser-Agent (rustxng/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)"
+        "searxはWikimedia系宛てに識別可能なUser-Agent (searx/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)"
       ],
       "access_scope": "documented_api_with_conditions",
       "review_scope": "Documented search/metadata retrieval and bounded operational caching; operator quotas, content licences and deployment-specific restrictions remain conditions. No blanket storage, commercial-reuse or training licence.",
@@ -246,7 +246,7 @@
         "Wikimedia利用規約: 本文はCC BY-SA 4.0等の自由ライセンスで提供され、再利用時の帰属が必要",
         "MediaWiki API etiquette: 読み取り専用リクエストにもレート制限がある。連絡先付きの識別可能なUser-Agentが必須で、ブラウザUAの偽装は禁止",
         "Wikimedia User-Agentポリシー: 識別できないクライアントは予告なくブロックされ得る",
-        "RustXNGはWikimedia系宛てに識別可能なUser-Agent (rustxng/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)"
+        "searxはWikimedia系宛てに識別可能なUser-Agent (searx/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)"
       ],
       "access_scope": "documented_api_with_conditions",
       "review_scope": "Documented search/metadata retrieval and bounded operational caching; operator quotas, content licences and deployment-specific restrictions remain conditions. No blanket storage, commercial-reuse or training licence.",
@@ -265,7 +265,7 @@
         "Wikimedia利用規約: 本文はCC BY-SA 4.0等の自由ライセンスで提供され、再利用時の帰属が必要",
         "MediaWiki API etiquette: 読み取り専用リクエストにもレート制限がある。連絡先付きの識別可能なUser-Agentが必須で、ブラウザUAの偽装は禁止",
         "Wikimedia User-Agentポリシー: 識別できないクライアントは予告なくブロックされ得る",
-        "RustXNGはWikimedia系宛てに識別可能なUser-Agent (rustxng/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)"
+        "searxはWikimedia系宛てに識別可能なUser-Agent (searx/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)"
       ],
       "access_scope": "documented_api_with_conditions",
       "review_scope": "Documented search/metadata retrieval and bounded operational caching; operator quotas, content licences and deployment-specific restrictions remain conditions. No blanket storage, commercial-reuse or training licence.",
@@ -284,7 +284,7 @@
         "Wikimedia利用規約: 本文はCC BY-SA 4.0等の自由ライセンスで提供され、再利用時の帰属が必要",
         "MediaWiki API etiquette: 読み取り専用リクエストにもレート制限がある。連絡先付きの識別可能なUser-Agentが必須で、ブラウザUAの偽装は禁止",
         "Wikimedia User-Agentポリシー: 識別できないクライアントは予告なくブロックされ得る",
-        "RustXNGはWikimedia系宛てに識別可能なUser-Agent (rustxng/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)"
+        "searxはWikimedia系宛てに識別可能なUser-Agent (searx/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)"
       ],
       "access_scope": "documented_api_with_conditions",
       "review_scope": "Documented search/metadata retrieval and bounded operational caching; operator quotas, content licences and deployment-specific restrictions remain conditions. No blanket storage, commercial-reuse or training licence.",
@@ -311,7 +311,7 @@
         "Wikimedia利用規約: 本文はCC BY-SA 4.0等の自由ライセンスで提供され、再利用時の帰属が必要",
         "MediaWiki API etiquette: 読み取り専用リクエストにもレート制限がある。連絡先付きの識別可能なUser-Agentが必須で、ブラウザUAの偽装は禁止",
         "Wikimedia User-Agentポリシー: 識別できないクライアントは予告なくブロックされ得る",
-        "RustXNGはWikimedia系宛てに識別可能なUser-Agent (rustxng/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)"
+        "searxはWikimedia系宛てに識別可能なUser-Agent (searx/<版> (+URL[; 連絡先])) を既に送信している (docs/PROVIDERS.md 2026-11-03)"
       ],
       "access_scope": "documented_api_with_conditions",
       "review_scope": "Documented search/metadata retrieval and bounded operational caching; operator quotas, content licences and deployment-specific restrictions remain conditions. No blanket storage, commercial-reuse or training licence.",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Hand curated questions with a gold URL prefix. Used to measure recall@k and latency of the RustXNG search API.",
+  "description": "Hand curated questions with a gold URL prefix. Used to measure recall@k and latency of the searx search API.",
   "queries": [
     {
       "id": "en-tokio",

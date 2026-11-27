@@ -12,6 +12,6 @@ use libfuzzer_sys::fuzz_target;
 fuzz_target!(|data: &[u8]| {
     let text = String::from_utf8_lossy(data);
     let (url, candidate) = text.split_once('\n').unwrap_or((text.as_ref(), ""));
-    let _ = rustxng::web::image_proxy::is_valid("fuzz-secret", url, candidate);
-    let _ = rustxng::web::image_proxy::is_public_url(url);
+    let _ = searx::web::image_proxy::is_valid("fuzz-secret", url, candidate);
+    let _ = searx::web::image_proxy::is_public_url(url);
 });

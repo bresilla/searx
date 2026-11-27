@@ -6,8 +6,8 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use axum::http::header;
 use axum::response::Redirect;
 use axum::{Router, routing::get};
-use rustxng::fetch::{MAX_BODY_BYTES, PageReader};
-use rustxng::settings::Outgoing;
+use searx::fetch::{MAX_BODY_BYTES, PageReader};
+use searx::settings::Outgoing;
 
 #[tokio::test]
 #[ignore = "requires Node.js and tools/page-renderer's Firefox installation"]
@@ -80,7 +80,7 @@ async fn javascript_pages_keep_guarded_fetches_limits_and_cached_text() {
                 env!("CARGO_MANIFEST_DIR")
             ),
         ],
-        rustxng::settings::PageRendererFallback::Static,
+        searx::settings::PageRendererFallback::Static,
     );
     let page = reader.read(&url, 20000).await.unwrap();
     assert_eq!(&*page.text, text);
@@ -103,7 +103,7 @@ async fn javascript_pages_keep_guarded_fetches_limits_and_cached_text() {
                 env!("CARGO_MANIFEST_DIR")
             ),
         ],
-        rustxng::settings::PageRendererFallback::None,
+        searx::settings::PageRendererFallback::None,
     );
     for (path, expected) in [
         ("private", "only public http(s) rendering resources"),
@@ -162,7 +162,7 @@ async fn missing_renderer_is_an_error_for_html_only() {
                     .to_string_lossy()
                     .into_owned(),
             ],
-            rustxng::settings::PageRendererFallback::None,
+            searx::settings::PageRendererFallback::None,
         );
     let origin = format!("http://example.test:{}", address.port());
     assert_eq!(
@@ -220,7 +220,7 @@ async fn cancelling_a_render_removes_the_browser_profile() {
                 marker.to_string_lossy().into_owned(),
                 format!("{}/tools/page-renderer/render.cjs", env!("CARGO_MANIFEST_DIR")),
             ],
-            rustxng::settings::PageRendererFallback::Static,
+            searx::settings::PageRendererFallback::Static,
         );
     let task = tokio::spawn(async move {
         reader

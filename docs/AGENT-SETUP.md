@@ -1,12 +1,12 @@
-# RustXNG setup for AI agents
+# searx setup for AI agents
 
-Use this guide when a user asks you to install RustXNG and use it for search.
-Repository: <https://github.com/RustXNG/RustXNG>.
+Use this guide when a user asks you to install searx and use it for search.
+Repository: <https://github.com/bresilla/searx>.
 日本語の開始指示は[README.ja.md](../README.ja.md)にあります。
 
 ## 1. Discover an existing service
 
-Check the endpoint provided by the user, existing agent configuration, or a running RustXNG process.
+Check the endpoint provided by the user, existing agent configuration, or a running searx process.
 This checkout defaults to `http://127.0.0.1:29483`. Published v0.26.0 defaults to 8888.
 Check both endpoints when discovering existing services. Configured deployments may use another port.
 Always pass `--port 29483` when starting a downloaded older binary for the examples below.
@@ -16,22 +16,22 @@ curl --fail --max-time 3 http://127.0.0.1:29483/healthz
 curl --fail --max-time 3 http://127.0.0.1:29483/config
 ```
 
-Confirm that `/config` contains a `version` starting with `RustXNG` followed by a space, an `engines` array,
-and `brand.GIT_URL` equal to `https://github.com/RustXNG/RustXNG`, then verify search using step 4.
+Confirm that `/config` contains a `version` starting with `searx` followed by a space, an `engines` array,
+and `brand.GIT_URL` equal to `https://github.com/bresilla/searx`, then verify search using step 4.
 Reuse a working service and report its endpoint. A health response alone is insufficient.
 If the port belongs to another service, choose an unused port and preserve that service.
 
-If a RustXNG binary is already installed, check its version and use it before installing another copy:
+If a searx binary is already installed, check its version and use it before installing another copy:
 
 ```bash
-rustxng --version
+searx --version
 ```
 
 ## 2. Select and verify a release binary
 
 Inspect the OS and CPU with platform tools (`uname -s` / `uname -m` on Unix;
 `[System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture` in PowerShell).
-Inspect the [release assets](https://github.com/RustXNG/RustXNG/releases) before choosing a file.
+Inspect the [release assets](https://github.com/bresilla/searx/releases) before choosing a file.
 Map the reported CPU to the target prefix: `x86_64` or `amd64` → `x86_64`;
 `aarch64` or `arm64` → `aarch64`. Other CPUs (for example 32-bit `armv7l`) have no release binary.
 
@@ -48,13 +48,13 @@ v0.26.0 has no Linux ARM64 binary. Linux ARM64 has no static (musl) build; on an
 or a musl distribution such as Alpine, use the [Cargo installation instructions](../README.md#quick-start).
 Check the glibc version with `ldd --version`.
 
-Assets are standalone executables named `rustxng-<tag>-<target>`, with a `.sha256` sidecar.
+Assets are standalone executables named `searx-<tag>-<target>`, with a `.sha256` sidecar.
 Download both from the same release into a new temporary directory, together with `LICENSE` and `NOTICE`.
 For a newer release, inspect its actual assets and substitute its tag consistently.
 
-The [release page](https://github.com/RustXNG/RustXNG/releases) lists binaries and checksum sidecars.
+The [release page](https://github.com/bresilla/searx/releases) lists binaries and checksum sidecars.
 If `gh` is unavailable, download the selected asset from
-`https://github.com/RustXNG/RustXNG/releases/download/<tag>/<asset-name>` and its `.sha256` sidecar
+`https://github.com/bresilla/searx/releases/download/<tag>/<asset-name>` and its `.sha256` sidecar
 with the platform's HTTP client. Do not substitute an HTML error page for a successful download.
 
 Verify the bytes before execution:
@@ -69,9 +69,9 @@ they are not an independent publisher signature.
 
 Install into a user-owned directory, retaining `LICENSE` and `NOTICE` with the installation:
 
-- Linux/macOS: use `~/.local/bin/rustxng`; create the directory and make the binary executable.
+- Linux/macOS: use `~/.local/bin/searx`; create the directory and make the binary executable.
   The Linux `install -D` example is not portable to macOS; use `mkdir -p` and `install -m755` there.
-- Windows: use a user-owned tools directory and name the file `rustxng.exe`.
+- Windows: use a user-owned tools directory and name the file `searx.exe`.
 
 Use the absolute installed path if its directory is not on `PATH`. Run that binary with `--version`.
 If no matching binary exists, use the [Cargo installation instructions](../README.md#quick-start)
@@ -79,11 +79,11 @@ with a current stable Rust toolchain. Report missing build prerequisites rather 
 
 ## 3. Start a local service
 
-Only start a process if step 1 found no working RustXNG service.
+Only start a process if step 1 found no working searx service.
 Bind to loopback and choose a free port. For the default port:
 
 ```bash
-SEARXNG_PORT=29483 rustxng --bind 127.0.0.1 --port 29483
+SEARXNG_PORT=29483 searx --bind 127.0.0.1 --port 29483
 ```
 
 The command runs in the foreground. If your execution environment requires a background process,
@@ -92,17 +92,17 @@ and keep stdout/stderr in a known log. Do not assume a process survives the end 
 
 Poll `/healthz` for a bounded interval (for example, 30 seconds), then check `/readyz`: it answers 503 when the profile has no engine and no local index, so a 200 from `/healthz` alone does not mean the instance can search. Inspect `/config` and run step 4.
 
-Before starting the service, `rustxng --check-config --profile <name>` reports the same readiness used by `/readyz` plus a `warnings` list (valid input that may still surprise the operator), and exits without binding a port; it is the cheapest way to catch a broken or unintended settings file.
+Before starting the service, `searx --check-config --profile <name>` reports the same readiness used by `/readyz` plus a `warnings` list (valid input that may still surprise the operator), and exits without binding a port; it is the cheapest way to catch a broken or unintended settings file.
 On failure, report the log and actual exit status. Avoid repeated installation or duplicate processes.
 
-For a temporary agent-owned background process, set `RUSTXNG_IDLE_TIMEOUT=300` so it exits after inactivity.
+For a temporary agent-owned background process, set `SEARX_IDLE_TIMEOUT=300` so it exits after inactivity.
 For example, in PowerShell (using a verified absolute binary path):
 
 ```powershell
-$env:RUSTXNG_IDLE_TIMEOUT = '300'
+$env:SEARX_IDLE_TIMEOUT = '300'
 $env:SEARXNG_PORT = '29483'
-$rustxngProcess = Start-Process -FilePath "$HOME\tools\rustxng.exe" -ArgumentList '--bind','127.0.0.1','--port','29483' -PassThru
-$rustxngProcess.Id
+$searxProcess = Start-Process -FilePath "$HOME\tools\searx.exe" -ArgumentList '--bind','127.0.0.1','--port','29483' -PassThru
+$searxProcess.Id
 ```
 
 Poll the actual endpoint and preserve the process ID for cleanup; do not terminate processes you did not start.
@@ -138,7 +138,7 @@ curl --fail --max-time 20 --get 'http://127.0.0.1:29483/search' \
 ```
 
 Use `include_domains` or `exclude_domains` to narrow sources when appropriate.
-This field projection is client-side: RustXNG still transfers its standard JSON response.
+This field projection is client-side: searx still transfers its standard JSON response.
 It reduces text passed to the model, not the server's response size.
 
 When the user needs page evidence, add `include_raw_content=1` to a search request.
@@ -154,7 +154,7 @@ retrieved text from verified claims. Character limits do not guarantee a tokeniz
 Return a compact record:
 
 ```text
-Version: <actual rustxng --version output>
+Version: <actual searx --version output>
 Binary: <absolute path, or unavailable for an existing remote service>
 Endpoint: http://127.0.0.1:<actual-port>
 Lifecycle: <reused service / process or service identity, and log location>

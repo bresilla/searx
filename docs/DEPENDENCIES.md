@@ -1,6 +1,6 @@
 # 依存関係の方針
 
-RustXNG の依存は `Cargo.lock` で固定し、`deny.toml` でライセンス・禁止事項・取得元を検査します。
+searx の依存は `Cargo.lock` で固定し、`deny.toml` でライセンス・禁止事項・取得元を検査します。
 CI の security ワークフローが次の 2 つを実行します。
 
 | 検査 | ツール | 対象 |

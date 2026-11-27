@@ -6,7 +6,7 @@
 //! CC BY-SA, so keep the attribution when showing results.
 //!
 //! ```text
-//! rustxng-wikidump --index index-wikipedia \
+//! searx-wikidump --index index-wikipedia \
 //!     --base-url https://ftp.acc.umu.se/mirror/wikimedia.org/dumps/enwiki/20261001/ \
 //!     --parallel 3
 //! ```
@@ -22,8 +22,8 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
-use rustxng::localindex::{LocalIndex, Page};
-use rustxng::wikitext;
+use searx::localindex::{LocalIndex, Page};
+use searx::wikitext;
 
 struct Options {
     index: PathBuf,
@@ -37,7 +37,7 @@ struct Options {
 
 fn usage() -> ! {
     eprintln!(
-        "usage: rustxng-wikidump --index DIR --base-url URL [--parallel 3] [--max-chars 800]\n\
+        "usage: searx-wikidump --index DIR --base-url URL [--parallel 3] [--max-chars 800]\n\
          \t[--min-bytes 1500] [--limit-parts N] [--wiki en]\n\n\
          BASE-URL is a dump directory such as\n\
          https://ftp.acc.umu.se/mirror/wikimedia.org/dumps/enwiki/20261001/"
@@ -80,7 +80,7 @@ fn parse_options() -> Options {
 }
 
 fn user_agent() -> String {
-    rustxng::network::identified_user_agent("")
+    searx::network::identified_user_agent("")
 }
 
 /// The multistream part files listed on a dump page, in listing order.
@@ -239,9 +239,9 @@ impl Scanner {
         let url = format!(
             "https://{}.wikipedia.org/wiki/{}",
             self.wiki,
-            rustxng::engines::wikipedia::wiki_title_path(title)
+            searx::engines::wikipedia::wiki_title_path(title)
         );
-        let snippet = rustxng::crawl::snippet(&body, 280);
+        let snippet = searx::crawl::snippet(&body, 280);
         Some(Article {
             url,
             title: title.to_string(),

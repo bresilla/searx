@@ -1,4 +1,4 @@
-//! Engine health probe for `rustxng --check-engines` (U5).
+//! Engine health probe for `searx --check-engines` (U5).
 //!
 //! The probe asks every enabled engine once with the same query and classifies
 //! what happened: an answer, an empty answer, a block page, a broken endpoint,

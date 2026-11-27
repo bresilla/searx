@@ -3,7 +3,7 @@
 
 Reads TAVILY_API_KEY / OLLAMA_API_KEY from the environment (source the env
 file first). Writes bench/content-tavily.json and bench/content-ollama.json in
-the same shape as bench/content-rustxng.json, so tools/eval_content.py can score
+the same shape as bench/content-searx.json, so tools/eval_content.py can score
 all three with identical metrics.
 
 Usage:

@@ -2,15 +2,15 @@
 
 **履歴資料です。** これは2026年11月4日の旧プロファイル（v0.28.0開発時点）を使った観測であり、**v0.30.0のStandard・ローカル索引専用Clean・現在のFullの性能ではありません**。検索元・既定設定・許可条件は変更されています。現在の構成は[README](../README.ja.md)と[監査記録](PROVIDERS.md)、11月5日の[Standard測定](ISSUE-RESOLUTION-2026-11-05.md)、[現在のCleanの保存測定](CLEAN-PROFILE.md)を参照してください。
 
-同じ質問集・同じ採点で、当時のRustXNGの3構成とExa・Tavilyを並べました。
+同じ質問集・同じ採点で、当時のsearxの3構成とExa・Tavilyを並べました。
 
-構成は起動時に `--profile` で切り替えます（環境変数 `RUSTXNG_PROFILE` でも可）。
+構成は起動時に `--profile` で切り替えます（環境変数 `SEARX_PROFILE` でも可）。
 
 | 構成 | 起動 | 中身 |
 | --- | --- | --- |
-| フル版 | `rustxng --profile full`（`settings.full.toml`） | 通常版＋禁止・制限・許諾未確認の検索先（Yahoo、Yahoo! JAPAN、NAVER、Keenable、fynd）。**個人利用でも規約は適用され、適切な許諾なしに禁止された取得方式は利用できない**（[プロバイダー監査](PROVIDERS.md)） |
-| 通常版（既定） | `rustxng`（`settings.toml`） | キー不要でアクセス拒否の少ない検索先が中心。ただし **Bing・Seznamなど許諾未確認の経路を含む** |
-| クリーン版 | `rustxng --profile clean`（`settings.clean.toml`） | 公開APIの許可リストと自前クロール索引。**各APIの利用条件・再配布の許諾を一律に保証するものではない** |
+| フル版 | `searx --profile full`（`settings.full.toml`） | 通常版＋禁止・制限・許諾未確認の検索先（Yahoo、Yahoo! JAPAN、NAVER、Keenable、fynd）。**個人利用でも規約は適用され、適切な許諾なしに禁止された取得方式は利用できない**（[プロバイダー監査](PROVIDERS.md)） |
+| 通常版（既定） | `searx`（`settings.toml`） | キー不要でアクセス拒否の少ない検索先が中心。ただし **Bing・Seznamなど許諾未確認の経路を含む** |
+| クリーン版 | `searx --profile clean`（`settings.clean.toml`） | 公開APIの許可リストと自前クロール索引。**各APIの利用条件・再配布の許諾を一律に保証するものではない** |
 
 **Exa と Tavily は API キーがないため今回は問い合わせていません。** リポジトリに保存済みの全問結果（`bench/content-exa.json`・`bench/content-tavily.json`、技術文書 100 問）を、同じ採点器で採点し直した値です。取得日が違うため、厳密な同時比較ではありません。
 

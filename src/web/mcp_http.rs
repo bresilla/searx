@@ -1,6 +1,6 @@
 //! Model Context Protocol over Streamable HTTP (`/mcp`).
 //!
-//! The stdio server (`rustxng mcp`) serves one client per process. This module
+//! The stdio server (`searx mcp`) serves one client per process. This module
 //! mounts the same tools at `/mcp` on the HTTP listener so a remote agent can
 //! reach them, with the session handling the protocol requires.
 //!

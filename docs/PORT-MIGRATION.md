@@ -18,13 +18,13 @@ individual game servers do use custom ports in this range. A free port on your m
 Use the same explicit command with old or new binaries:
 
 ```bash
-SEARXNG_PORT=29483 rustxng --bind 127.0.0.1 --port 29483
+SEARXNG_PORT=29483 searx --bind 127.0.0.1 --port 29483
 ```
 
 To preserve an existing 8888 deployment:
 
 ```bash
-rustxng --bind 127.0.0.1 --port 8888
+searx --bind 127.0.0.1 --port 8888
 ```
 
 Alternatives are `SEARXNG_PORT=8888` or `port = 8888` under `[server]` in a configuration file.
@@ -39,13 +39,13 @@ Builds from this checkout listen on 29483 internally. Use explicit arguments wit
 so the command also works with older images:
 
 ```bash
-docker run --rm -p 127.0.0.1:29483:29483 -e SEARXNG_PORT=29483 ghcr.io/sahenjp/rustxng:latest --bind 0.0.0.0 --port 29483
+docker run --rm -p 127.0.0.1:29483:29483 -e SEARXNG_PORT=29483 ghcr.io/bresilla/searx:latest --bind 0.0.0.0 --port 29483
 ```
 
 To keep the legacy host endpoint with a new image:
 
 ```bash
-docker run --rm -p 127.0.0.1:8888:29483 rustxng --bind 0.0.0.0 --port 29483
+docker run --rm -p 127.0.0.1:8888:29483 searx --bind 0.0.0.0 --port 29483
 ```
 
 `EXPOSE` documents the container port; it does not publish a host port.
@@ -56,7 +56,7 @@ Specify a host IP intentionally when external access is required; configure acce
 Set the endpoint explicitly instead of relying on a client's legacy 8888 fallback:
 
 ```bash
-RUSTXNG_URL=http://127.0.0.1:29483 rdsh search-web --engine rustxng "query"
+SEARX_URL=http://127.0.0.1:29483 rdsh search-web --engine searx "query"
 ```
 
 If `SEARXNG_URL` is already set, it may take precedence; update or unset it intentionally.

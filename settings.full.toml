@@ -1,8 +1,8 @@
-# RustXNG "full" profile: the default configuration plus the HTML search
+# searx "full" profile: the default configuration plus the HTML search
 # engines that the default leaves off because of their terms.
 #
-#   rustxng --profile full          (built into the binary)
-#   rustxng --config settings.full.toml
+#   searx --profile full          (built into the binary)
+#   searx --config settings.full.toml
 #
 # The engines below answered automated queries when tested (2026-11-04), but
 # their operators' terms prohibit, restrict, or do not establish permission for
@@ -12,10 +12,10 @@
 #
 # Engines that answer with a CAPTCHA, "access denied" or 429 (DuckDuckGo,
 # Brave, Mojeek, Qwant, Yandex, ...) stay off here too: they return nothing,
-# and RustXNG does not try to get around such blocks.
+# and searx does not try to get around such blocks.
 
 [general]
-instance_name = "RustXNG (full)"
+instance_name = "searx (full)"
 
 # Yahoo (US): terms 2.4(9) prohibit automated access.
 [[engines]]

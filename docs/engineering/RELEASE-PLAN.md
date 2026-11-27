@@ -61,7 +61,7 @@ cargo check --locked --all-targets --no-default-features
 python3 -m unittest discover -s tools -p "test_*.py"
 cargo deny --locked check
 cargo audit
-python3 tools/smoke_agent_setup.py --binary target/debug/rustxng
+python3 tools/smoke_agent_setup.py --binary target/debug/searx
 npx --yes markdownlint-cli2@0.24.0 "*.md" "docs/*.md" "tools/page-renderer/*.md"
 ```
 

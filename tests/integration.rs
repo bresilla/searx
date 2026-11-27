@@ -12,11 +12,11 @@ use axum::routing::get;
 use http_body_util::BodyExt;
 use tower::ServiceExt;
 
-use rustxng::aggregator::Searcher;
-use rustxng::engine::FailureKind;
-use rustxng::fetch::PageReader;
-use rustxng::settings::{CircuitSettings, EngineConfig, LimiterSettings, Settings};
-use rustxng::web::{AppState, router};
+use searx::aggregator::Searcher;
+use searx::engine::FailureKind;
+use searx::fetch::PageReader;
+use searx::settings::{CircuitSettings, EngineConfig, LimiterSettings, Settings};
+use searx::web::{AppState, router};
 
 /// The JSON payload the fake Mwmbl engine answers with.
 const MWMBL_RESPONSE: &str = r#"[
@@ -450,7 +450,7 @@ async fn research_returns_evidence_without_an_llm() {
 async fn staged_strategy_returns_the_same_results() {
     let base_url = start_fake_engine().await;
     let mut settings = settings_for(&base_url);
-    settings.search.strategy = rustxng::settings::SearchStrategy::Staged;
+    settings.search.strategy = searx::settings::SearchStrategy::Staged;
     settings.search.staged_tier = 1;
     settings.search.staged_min_results = 1;
     let app = app(settings);
@@ -957,7 +957,7 @@ async fn image_proxy_refuses_unsigned_and_private_urls() {
     // A correctly signed private address is still refused (SSRF guard), which
     // is stricter than upstream.
     let url = "http://127.0.0.1:9/secret";
-    let signature = rustxng::web::image_proxy::signature("test-secret", url);
+    let signature = searx::web::image_proxy::signature("test-secret", url);
     let uri = format!(
         "/image_proxy?url={}&h={signature}",
         url.replace(':', "%3A").replace('/', "%2F")
@@ -1505,7 +1505,7 @@ async fn metrics_endpoint_reports_readiness_cache_and_limiter() {
 /// keys and the like) are allowed, panics are not.
 #[test]
 fn every_configured_engine_builds_requests_within_the_page_limit() {
-    use rustxng::query::Query;
+    use searx::query::Query;
 
     let searcher = Searcher::new(Settings::defaults()).expect("searcher");
     let query = Query::parse("rust ownership", &searcher.registry, &[]);
@@ -1918,5 +1918,5 @@ async fn mcp_over_http_is_off_by_default_and_answers_when_enabled() {
         response.status()
     );
     let text = body_text(response).await;
-    assert!(text.contains("rustxng"), "server info is missing: {text}");
+    assert!(text.contains("searx"), "server info is missing: {text}");
 }

@@ -3,10 +3,10 @@
 use std::path::Path;
 use std::time::Instant;
 
-use rustxng::engine::EngineItem;
-use rustxng::localindex::LocalIndex;
-use rustxng::results::{ResultContainer, SearchResult, query_terms};
-use rustxng::settings::Settings;
+use searx::engine::EngineItem;
+use searx::localindex::LocalIndex;
+use searx::results::{ResultContainer, SearchResult, query_terms};
+use searx::settings::Settings;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<_> = std::env::args().collect();

@@ -10,7 +10,7 @@ This fixture set separates pinpoint retrieval of Japanese diagnostic messages fr
 
 ## Run
 
-Start the RustXNG server using the configuration you want to evaluate. Supply an operator context JSON to record information not exposed by the query API, such as cache state, enabled engines, local index state, region, and runtime settings. For example:
+Start the searx server using the configuration you want to evaluate. Supply an operator context JSON to record information not exposed by the query API, such as cache state, enabled engines, local index state, region, and runtime settings. For example:
 
 ```json
 {
@@ -36,7 +36,7 @@ states 60 requests/hour per IP without authentication and 1,000/hour with
 authentication. Its [application guidance](https://help.qiita.com/ja/articles/qiita-api)
 permits applications within the API's features, prohibits advertising
 monetization of those applications, and does not permit scraping. The plan counts
-RustXNG search calls selecting Qiita, not actual upstream requests; shared IP
+searx search calls selecting Qiita, not actual upstream requests; shared IP
 traffic, retries, routing and caches also affect quota use.
 
 After choosing an appropriate configuration, run from the repository root:
@@ -44,7 +44,7 @@ After choosing an appropriate configuration, run from the repository root:
 ```sh
 python3 tools/eval_japanese.py \
   --base http://127.0.0.1:18991 \
-  --output /tmp/rustxng-japanese-run \
+  --output /tmp/searx-japanese-run \
   --run-context /path/to/run-context.json \
   --engines wikipedia --qiita off \
   --repeats 2

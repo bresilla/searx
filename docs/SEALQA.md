@@ -3,7 +3,7 @@
 この記録は当時の既定エンジン構成による測定であり、[プロバイダー設定の変更](PROVIDERS.md)後の性能を示さない。
 Yahoo! JAPANの1位結果の件数は寄与の記録であり、除外時の性能低下量を測ったものではない。
 
-RustXNG単体の検索を評価した。公式SealQAの回答正解率ではなく、データセットの参照ページが
+searx単体の検索を評価した。公式SealQAの回答正解率ではなく、データセットの参照ページが
 検索上位に入る割合を測る。回答生成・LLM採点・本文取得は行っていない。
 
 ## 結果
@@ -71,8 +71,8 @@ Yahoo! JAPANへの寄与の偏りがあるため、既存Issue #16のBing市場�
 # Python側の追加依存
 python3 -m pip install pyarrow
 
-cargo build --release --locked --bin rustxng
-./target/release/rustxng --bind 127.0.0.1 --port 18991
+cargo build --release --locked --bin searx
+./target/release/searx --bind 127.0.0.1 --port 18991
 # 別のターミナルから
 python3 tools/eval_sealqa.py --base http://127.0.0.1:18991 --output bench/sealqa-new-run
 python3 -m unittest discover -s tools -p test_eval_sealqa.py

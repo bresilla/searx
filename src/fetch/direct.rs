@@ -668,7 +668,7 @@ impl PageReader {
                 break;
             }
         }
-        crate::robots::Robots::from_response(status, &String::from_utf8_lossy(&body), "rustxng")
+        crate::robots::Robots::from_response(status, &String::from_utf8_lossy(&body), "searx")
     }
 
     /// `markup` widens the accepted media types for [`Self::raw`]: XML
@@ -1136,7 +1136,7 @@ mod tests {
         listener.set_nonblocking(true).unwrap();
         let address = listener.local_addr().unwrap();
         let resolver = Arc::new(Answers(Mutex::new(VecDeque::from([vec![address]]))));
-        let client = blocking_client_with_resolver("rustxng-index", resolver.clone()).unwrap();
+        let client = blocking_client_with_resolver("searx-index", resolver.clone()).unwrap();
         assert!(
             client
                 .get(format!("http://example.test:{}/", address.port()))

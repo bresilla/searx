@@ -58,7 +58,7 @@ def main():
     if version != "Version 5.9.3":
         parser.error("This corpus pins TypeScript 5.9.3")
     flags = ["--pretty", "false", "--locale", "ja", "--strict", "--noEmit", "--target", "ES2022", "--module", "commonjs"]
-    with tempfile.TemporaryDirectory(prefix="rustxng-compiler-") as directory:
+    with tempfile.TemporaryDirectory(prefix="searx-compiler-") as directory:
         directory = Path(directory)
         files = []
         for i, (source, _, _) in enumerate(CASES, 1):

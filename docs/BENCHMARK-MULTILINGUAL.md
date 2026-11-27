@@ -56,7 +56,7 @@ python3 tools/eval_quality.py --base http://127.0.0.1:8888 \
 
 ```bash
 cargo build --release
-./target/release/rustxng --port 8888
+./target/release/searx --port 8888
 ```
 
 `--by-lang` を付けると、全体の集計に加えて言語ごとの hit@1 / hit@5 / MRR@10 / 中央値が出ます。
@@ -79,7 +79,7 @@ by language:
 
 ```bash
 python3 tools/eval_quality.py --port 8888 \
-  --restart-binary "$(pwd)/target/release/rustxng" \
+  --restart-binary "$(pwd)/target/release/searx" \
   --restart-every 10 \
   --questions bench/quality-multilingual.json --by-lang --delay 1.0 \
   --json "bench/results/multilingual-$(date +%F).json"
@@ -120,7 +120,7 @@ CI の nightly は外部プロバイダーへ問い合わせない方針で（[B
 ```bash
 mkdir -p bench/results
 python3 tools/eval_quality.py --port 8888 \
-  --restart-binary "$(pwd)/target/release/rustxng" --restart-every 10 \
+  --restart-binary "$(pwd)/target/release/searx" --restart-every 10 \
   --questions bench/quality-multilingual.json --by-lang --delay 1.0 \
   --json "bench/results/multilingual-$(date +%F).json"
 ```

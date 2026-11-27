@@ -23,7 +23,7 @@ class ReleasePolicyTests(unittest.TestCase):
 
     def test_changelog_heading_is_literal_and_does_not_consume_next_release(self):
         text = '## [Unreleased]\nfuture\n## [0.27.0](url) (date)\n\nFixed.\n## [0.26.0]\nOld.'
-        self.assertEqual(notes(text, 'v0.27.0'), '# RustXNG v0.27.0\n\nFixed.\n')
+        self.assertEqual(notes(text, 'v0.27.0'), '# searx v0.27.0\n\nFixed.\n')
         with self.assertRaises(ValueError):
             notes(text, 'v0.28.0')
         with self.assertRaises(ValueError):
@@ -32,8 +32,8 @@ class ReleasePolicyTests(unittest.TestCase):
     def test_versions_must_match_both_cargo_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root/'Cargo.toml').write_text('[package]\nname="rustxng"\nversion="0.27.0"\n')
-            (root/'Cargo.lock').write_text('[[package]]\nname="rustxng"\nversion="0.26.0"\n')
+            (root/'Cargo.toml').write_text('[package]\nname="searx"\nversion="0.27.0"\n')
+            (root/'Cargo.lock').write_text('[[package]]\nname="searx"\nversion="0.26.0"\n')
             with self.assertRaises(ValueError):
                 validate_version(root, 'v0.27.0')
 
@@ -54,7 +54,7 @@ class ReleasePolicyTests(unittest.TestCase):
             verify_assets(root, 'v0.27.0', targets, 'a'*40)
             with self.assertRaises(ValueError):
                 verify_assets(root, 'v0.27.0', targets, 'b'*40)
-            (root/'rustxng-v0.27.0-x86_64-unknown-linux-gnu').write_bytes(b'changed')
+            (root/'searx-v0.27.0-x86_64-unknown-linux-gnu').write_bytes(b'changed')
             with self.assertRaises(ValueError):
                 verify_assets(root, 'v0.27.0', targets)
 

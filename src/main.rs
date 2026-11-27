@@ -1,4 +1,4 @@
-//! Binary entry point: `rustxng [--profile NAME] [--config FILE] [--bind ADDRESS] [--port PORT]`.
+//! Binary entry point: `searx [--profile NAME] [--config FILE] [--bind ADDRESS] [--port PORT]`.
 
 use std::io::Write as _;
 use std::net::SocketAddr;
@@ -6,17 +6,17 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use rustxng::aggregator::Searcher;
-use rustxng::settings::{Profile, Settings};
-use rustxng::version::version_string;
-use rustxng::web::{self, AppState};
+use searx::aggregator::Searcher;
+use searx::settings::{Profile, Settings};
+use searx::version::version_string;
+use searx::web::{self, AppState};
 
-const HELP: &str = "rustxng - a Rust rewrite of the SearXNG metasearch engine
+const HELP: &str = "searx - a Rust rewrite of the SearXNG metasearch engine
 
 USAGE:
-    rustxng [OPTIONS]
-    rustxng --check-engines [--profile NAME] [--query TEXT] [--timeout SECS] [--json]
-    rustxng mcp [--profile NAME] [--config FILE]
+    searx [OPTIONS]
+    searx --check-engines [--profile NAME] [--query TEXT] [--timeout SECS] [--json]
+    searx mcp [--profile NAME] [--config FILE]
                                    Serve MCP tools on stdin/stdout
 
 OPTIONS:
@@ -44,7 +44,7 @@ OPTIONS:
     -h, --help             Print this help
 
 ENVIRONMENT:
-    RUSTXNG_PROFILE, SEARXNG_SETTINGS_PATH, SEARXNG_BIND_ADDRESS, SEARXNG_PORT, SEARXNG_SECRET,
+    SEARX_PROFILE, SEARXNG_SETTINGS_PATH, SEARXNG_BIND_ADDRESS, SEARXNG_PORT, SEARXNG_SECRET,
     SEARXNG_BASE_URL, SEARXNG_DEBUG, SEARXNG_ENABLE_METRICS, RUST_LOG
 ";
 
@@ -201,7 +201,7 @@ async fn main() -> ExitCode {
         .init();
 
     if let Some(install) = args.update {
-        return match rustxng::update::run(install).await {
+        return match searx::update::run(install).await {
             Ok(()) => ExitCode::SUCCESS,
             Err(error) => {
                 eprintln!("error: {error}");
@@ -257,17 +257,17 @@ async fn main() -> ExitCode {
     }
     if args.check_engines {
         print_profile_notice(profile);
-        let options = rustxng::probe::ProbeOptions {
+        let options = searx::probe::ProbeOptions {
             query: args
                 .query
-                .unwrap_or_else(|| rustxng::probe::DEFAULT_QUERY.to_string()),
+                .unwrap_or_else(|| searx::probe::DEFAULT_QUERY.to_string()),
             timeout: std::time::Duration::from_secs_f64(
                 args.timeout
-                    .unwrap_or(rustxng::probe::DEFAULT_TIMEOUT.as_secs_f64()),
+                    .unwrap_or(searx::probe::DEFAULT_TIMEOUT.as_secs_f64()),
             ),
-            concurrency: rustxng::probe::DEFAULT_CONCURRENCY,
+            concurrency: searx::probe::DEFAULT_CONCURRENCY,
         };
-        let summary = rustxng::probe::run(&searcher, &options).await;
+        let summary = searx::probe::run(&searcher, &options).await;
         // A diagnostic must keep exit code 0 even when its reader goes away
         // (for example `--check-engines | head`), so write errors are ignored.
         let stdout = std::io::stdout();
@@ -285,7 +285,7 @@ async fn main() -> ExitCode {
     }
     if args.check_config {
         let index_open = searcher.local_index.is_some() || searcher.wiki_index.is_some();
-        let readiness = rustxng::diagnostics::Readiness::evaluate(
+        let readiness = searx::diagnostics::Readiness::evaluate(
             &searcher.settings,
             searcher.registry.len(),
             Some(index_open),
@@ -314,7 +314,7 @@ async fn main() -> ExitCode {
     }
     print_profile_notice(profile);
     if args.mcp {
-        return match rustxng::mcp::serve_stdio(searcher).await {
+        return match searx::mcp::serve_stdio(searcher).await {
             Ok(()) => ExitCode::SUCCESS,
             Err(error) => {
                 eprintln!("error: {error}");
@@ -444,9 +444,9 @@ fn unix_now() -> u64 {
         .unwrap_or(0)
 }
 
-/// The idle timeout the settings or RUSTXNG_IDLE_TIMEOUT ask for.
+/// The idle timeout the settings or SEARX_IDLE_TIMEOUT ask for.
 fn idle_timeout_seconds(state: &AppState) -> u64 {
-    if let Ok(value) = std::env::var("RUSTXNG_IDLE_TIMEOUT") {
+    if let Ok(value) = std::env::var("SEARX_IDLE_TIMEOUT") {
         if let Ok(seconds) = value.trim().parse() {
             return seconds;
         }

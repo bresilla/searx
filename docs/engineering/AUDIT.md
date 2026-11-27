@@ -17,8 +17,8 @@
 | A08 | 宣言した MSRV でビルド不可 | 解消 | rust-version 1.89、ci.yml の msrv ジョブ、依存 MSRV 最大 1.89（rusqlite） |
 | A09 | 依存監査が失敗し CI に無い | 解消 | .github/workflows/security.yml + tools/check_audit.py。ローカル cargo audit: 0 vuln / 0 warn |
 | A10 | サイト指定再検索で Query 設定を失う | 解消 | aggregator の Query 維持（PR #12 由来の修正） |
-| A11 | クロール完了判定がリンク追加より先 | 解消 | src/bin/rustxng-index.rs の in_flight 順序 |
-| A12 | Valkey の clear が実キーを削除しない | 解消（今回） | キーに `rustxng:cache:` を付与し、`SCAN` + ページ単位 `DEL` に変更。src/cache.rs、回帰テスト追加 |
+| A11 | クロール完了判定がリンク追加より先 | 解消 | src/bin/searx-index.rs の in_flight 順序 |
+| A12 | Valkey の clear が実キーを削除しない | 解消（今回） | キーに `searx:cache:` を付与し、`SCAN` + ページ単位 `DEL` に変更。src/cache.rs、回帰テスト追加 |
 | A13 | 不正な個別プロキシで直接接続へ戻る | 部分解消 → 今回補完 | 不正値は Build エラー。今回 scheme 別 Proxy（all/http/https）と未知キーの起動時エラーを追加 |
 | A14 | LLM の JSON 配列をカンマ分割 | 解消 | fee1a93 |
 | A15 | ベンチの startswith 比較が別ページを数える | 解消 | tools/reference_urls.py first_hit_rank とテスト |

@@ -28,7 +28,7 @@
     "index-wikipedia/meta.json": "11315cf0a742a7cbb9ae919f97c4381d72868009ceb9ac2a1acca701a26434fa"
   },
   "same_day_provider_baseline": {
-    "source": "docs/audit/2026-11-05/rustxng-standard-quality-before.json",
+    "source": "docs/audit/2026-11-05/searx-standard-quality-before.json",
     "source_sha256": "7790a0eb4c7f6fb37245e4763d3542f6e74717b2219d6bc24d2efc2377f1f676",
     "method_record": "docs/audit/2026-11-05/standard-baseline-2026-11-05.md",
     "config_sha256": "e4f6ed6dd2cdbe282be57c5efce768eb064a78e09f083bc955cd955cdc873d9c",

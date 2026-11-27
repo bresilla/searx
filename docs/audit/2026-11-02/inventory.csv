@@ -21,7 +21,7 @@ src/answerers/random.rs,318,inventory/static scan; not exhaustive manual verific
 src/answerers/statistics.rs,293,inventory/static scan; not exhaustive manual verification
 src/answerers/weather.rs,481,inventory/static scan; not exhaustive manual verification
 src/autocomplete.rs,175,inventory/static scan; not exhaustive manual verification
-src/bin/rustxng-index.rs,560,inventory/static scan; not exhaustive manual verification
+src/bin/searx-index.rs,560,inventory/static scan; not exhaustive manual verification
 src/cache.rs,600,inventory/static scan; not exhaustive manual verification
 src/categories.rs,65,inventory/static scan; not exhaustive manual verification
 src/content.rs,74,inventory/static scan; not exhaustive manual verification

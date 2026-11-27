@@ -10,5 +10,5 @@ use libfuzzer_sys::fuzz_target;
 fuzz_target!(|data: &[u8]| {
     let html = String::from_utf8_lossy(data);
     let document = scraper::Html::parse_document(&html);
-    let _ = rustxng::content::main_text_limited(&document, 4096);
+    let _ = searx::content::main_text_limited(&document, 4096);
 });

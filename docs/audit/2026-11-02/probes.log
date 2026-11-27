@@ -1,4 +1,4 @@
-   Compiling rustxng v0.26.0 (/home/sahen/File/Prog/searxng-rust)
+   Compiling searx v0.26.0 (/home/sahen/File/Prog/searxng-rust)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 1.38s
      Running tests/audit_probes.rs (target/debug/deps/audit_probes-d9d402e1133c13bf)
 

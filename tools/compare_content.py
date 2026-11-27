@@ -2,7 +2,7 @@
 """Side-by-side content-quality comparison across search backends.
 
 Scores bench/content-*.json files with identical metrics and prints a table so
-RustXNG can be compared against SearXNG, Tavily, Ollama, ... with one command.
+searx can be compared against SearXNG, Tavily, Ollama, ... with one command.
 
 Usage:
     python3 tools/compare_content.py
@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from eval_content import query_terms  # noqa: E402
 
 BACKENDS = [
-    ("RustXNG", "bench/content-rustxng.json"),
+    ("searx", "bench/content-searx.json"),
     ("SearXNG", "bench/content-searxng.json"),
     ("Tavily", "bench/content-tavily.json"),
     ("Exa", "bench/content-exa.json"),

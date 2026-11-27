@@ -8,7 +8,7 @@
 | `cargo clippy --locked --all-targets -- -D warnings` | 成功 |
 | `cargo test --locked --all-targets` | 1178 passed / 4 ignored / 0 failed |
 | `cargo check --locked --all-targets --no-default-features` | 成功 |
-| `cargo build --release --locked --bin rustxng` | 成功（35,492,584 bytes） |
+| `cargo build --release --locked --bin searx` | 成功（35,492,584 bytes） |
 | `python3 -m unittest discover -s tools -p "test_*.py"` | 86 tests OK |
 | `python3 tools/check_provider_policy.py` | 成功 |
 | `python3 tools/provider_inventory.py --check` | 一致 |
@@ -16,9 +16,9 @@
 | `cargo deny --locked check` | advisories ok / bans ok / licenses ok / sources ok（`deny.toml`。CI の security ワークフローでも実行） |
 | `npx markdownlint-cli2@0.24.0 "*.md" "docs/*.md" "tools/page-renderer/*.md"` | 38 files / 0 issues（初回は `docs/OBSERVABILITY.md` と `docs/README.md` の末尾改行で 2 件検出し修正） |
 | `cargo build --locked --example benchmark` | 成功 |
-| `python tools/smoke_agent_setup.py --binary target/debug/rustxng` | **3 ケース PASS**（default-port / cli-port / env-port）。`/readyz` と MCP stdio（initialize / tools/list / search）を含む。一度 29483 が他プロセスに保持されて default-port だけスキップしたが、解放後に 3/3 成功を確認 |
+| `python tools/smoke_agent_setup.py --binary target/debug/searx` | **3 ケース PASS**（default-port / cli-port / env-port）。`/readyz` と MCP stdio（initialize / tools/list / search）を含む。一度 29483 が他プロセスに保持されて default-port だけスキップしたが、解放後に 3/3 成功を確認 |
 
-内訳（passed）: lib 1084、integration 37、extraction 2、main 6、rustxng-index 19、rustxng-wikidump 2、cli 4、integration 34、
+内訳（passed）: lib 1084、integration 37、extraction 2、main 6、searx-index 19、searx-wikidump 2、cli 4、integration 34、
 mcp 12、media 1、network_coalescing 6、pdf 1、rendered_pages 1、examples 2。
 ignored 4: mysql 1、rendered_pages 2、src/mcp/benchmark.rs 1（外部環境が必要）。
 
@@ -31,7 +31,7 @@ Python: check_bench 4、OpenAPI 契約 5、ローカル索引評価 4、評価�
 
 | 確認 | 結果 |
 | --- | --- |
-| イメージビルド | 成功、localhost/rustxng:local 153 MB（rust:1.99.1-slim-bookworm でビルド、debian:bookworm-slim で実行） |
+| イメージビルド | 成功、localhost/searx:local 153 MB（rust:1.99.1-slim-bookworm でビルド、debian:bookworm-slim で実行） |
 | 実行ユーザー | searxng（uid 10001、非 root） |
 | /healthz | 200 |
 | /readyz | 200、ready:true、engines:34、local_index:false |
@@ -48,7 +48,7 @@ Docker 無しでも同じ確認ができる（/tmp に「上書きだけ」の s
 | --- | --- | --- |
 | `tests/mysql.rs` の 1 件 | `--features db-engines` かつ `MYSQL_TEST_PORT` が指す MySQL/MariaDB が起動していること | `mysql-integration` ジョブ（MariaDB サービス）で `--ignored` 実行 |
 | `tests/rendered_pages.rs` の 2 件 | Node.js と `tools/page-renderer`、Firefox が必要 | `javascript-pages` ジョブが `npx playwright install firefox` 後に `--include-ignored` で実行 |
-| `src/mcp/benchmark.rs` の 1 件 | 保持済み eval 応答と `RUSTXNG_BUDGET_INPUT/OUTPUT` の指定が必要 | どの workflow でも実行しない（手動） |
+| `src/mcp/benchmark.rs` の 1 件 | 保持済み eval 応答と `SEARX_BUDGET_INPUT/OUTPUT` の指定が必要 | どの workflow でも実行しない（手動） |
 
 ローカルで `--include-ignored` を実行した結果、rendered_pages の 2 件は Firefox 不在で失敗（条件どおり）。
 Linux 以外の OS は CI の matrix に委譲し、この環境では検証していない（NOT_TESTED）。

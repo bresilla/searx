@@ -1,6 +1,6 @@
 //! Startup diagnostics: is this configuration able to search?
 //!
-//! The same answer is used by `/readyz` and by `rustxng --check-config`, so the
+//! The same answer is used by `/readyz` and by `searx --check-config`, so the
 //! HTTP endpoint and the CLI cannot drift apart.
 
 use serde::Serialize;

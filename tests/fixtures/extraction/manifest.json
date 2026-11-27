@@ -38,7 +38,7 @@
         "| 項目 | 既定値 |",
         "| workers | 8 |",
         "同時に取得するページ数です。",
-        "rustxng-index crawl --seed https://docs.python.org/3/"
+        "searx-index crawl --seed https://docs.python.org/3/"
       ],
       "must_not_contain": [
         "ホーム",

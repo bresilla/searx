@@ -1,5 +1,5 @@
 [package]
-name = "rustxng-fuzz"
+name = "searx-fuzz"
 version = "0.0.0"
 edition = "2024"
 publish = false
@@ -20,7 +20,7 @@ libfuzzer-sys = "0.4"
 # The parsers under test, exactly as the product builds them. The key-value
 # engine that owns the RESP reply parser lives behind `db-engines`, so the
 # feature stays on; the other harnesses only use modules that are always built.
-rustxng = { path = "..", features = ["db-engines"] }
+searx = { path = "..", features = ["db-engines"] }
 # The same HTML parser the product uses, for the extraction target.
 scraper = "0.29"
 # Same TOML type as `EngineConfig::extra`, which configures the reply target.

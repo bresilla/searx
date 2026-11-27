@@ -2,12 +2,12 @@
   "autocomplete": "duckduckgo",
   "brand": {
     "CONTACT_URL": "",
-    "DOCS_URL": "https://github.com/sahenjp/RustXNG/tree/main/docs",
+    "DOCS_URL": "https://github.com/bresilla/searx/tree/main/docs",
     "DONATION_URL": "",
     "GIT_BRANCH": "main",
-    "GIT_URL": "https://github.com/sahenjp/RustXNG",
-    "ISSUE_URL": "https://github.com/sahenjp/RustXNG/issues",
-    "NEW_ISSUE_URL": "https://github.com/sahenjp/RustXNG/issues/new/choose",
+    "GIT_URL": "https://github.com/bresilla/searx",
+    "ISSUE_URL": "https://github.com/bresilla/searx/issues",
+    "NEW_ISSUE_URL": "https://github.com/bresilla/searx/issues/new/choose",
     "PRIVACYPOLICY_URL": ""
   },
   "categories": [
@@ -2794,7 +2794,7 @@
       "timeout": 4.0
     }
   ],
-  "instance_name": "RustXNG",
+  "instance_name": "searx",
   "limiter": {
     "enabled": false
   },
@@ -2958,5 +2958,5 @@
   ],
   "public_instance": false,
   "safe_search": 0,
-  "version": "RustXNG 0.26.0"
+  "version": "searx 0.26.0"
 }

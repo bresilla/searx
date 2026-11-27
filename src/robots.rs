@@ -57,7 +57,7 @@ impl Robots {
     }
 
     /// Parse a robots.txt for the given product token (for example
-    /// `rustxng-index`).
+    /// `searx-index`).
     pub fn parse(body: &str, product: &str) -> Self {
         let product = product.trim().to_ascii_lowercase();
         // (agents of the group, rules, delay)
@@ -274,7 +274,7 @@ fn pattern_matches(pattern: &str, target: &str) -> bool {
 mod tests {
     use super::*;
 
-    const PRODUCT: &str = "rustxng-index";
+    const PRODUCT: &str = "searx-index";
 
     #[test]
     fn longest_match_decides_and_allow_wins_ties() {
@@ -290,7 +290,7 @@ mod tests {
 
     #[test]
     fn our_own_group_overrides_the_wildcard_group() {
-        let body = "User-agent: *\nDisallow: /\n\nUser-agent: rustxng-index\nDisallow: /private\n";
+        let body = "User-agent: *\nDisallow: /\n\nUser-agent: searx-index\nDisallow: /private\n";
         let robots = Robots::parse(body, PRODUCT);
         assert!(robots.allowed("/page"));
         assert!(!robots.allowed("/private/x"));
@@ -298,7 +298,7 @@ mod tests {
 
     #[test]
     fn consecutive_agents_share_one_group() {
-        let body = "User-agent: googlebot\nUser-agent: rustxng-index\nDisallow: /nope\n";
+        let body = "User-agent: googlebot\nUser-agent: searx-index\nDisallow: /nope\n";
         let robots = Robots::parse(body, PRODUCT);
         assert!(!robots.allowed("/nope"));
         assert!(robots.allowed("/yes"));

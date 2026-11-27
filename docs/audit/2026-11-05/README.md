@@ -1,6 +1,6 @@
 # 2026-11-05 監査ファイル一覧
 
-計画書（RustXNG_Standard_Provider_Compliance_Plan.md）のPR 4（回帰測定）と、Standardの未審査プロバイダー104件の規約再取得の記録。Codex（codex/standard-provider-performanceブランチ）と分割して作業した。
+計画書（searx_Standard_Provider_Compliance_Plan.md）のPR 4（回帰測定）と、Standardの未審査プロバイダー104件の規約再取得の記録。Codex（codex/standard-provider-performanceブランチ）と分割して作業した。
 
 ## 規約・API条件の審査提案
 
@@ -18,8 +18,8 @@
 | ファイル | 内容 |
 | --- | --- |
 | standard-baseline-2026-11-05.md | 変更前後の100問比較レポート（3者比較） |
-| rustxng-standard-quality-before.json | 変更前構成（11系統有効・119エンジン）の実測 |
-| rustxng-standard-quality-after.json | 変更後（旧バイナリ・108エンジン）の実測（Codex測定） |
+| searx-standard-quality-before.json | 変更前構成（11系統有効・119エンジン）の実測 |
+| searx-standard-quality-after.json | 変更後（旧バイナリ・108エンジン）の実測（Codex測定） |
 | sealqa-baseline-2026-11-05.md | SealQA 254問のbefore/after比較レポート |
 | provider-terms-exaapi.json | exaapiエンジンの有効化審査。Exa Labs規約を当日確認 |
 | provider-terms-tavily.json | tavilyエンジン（新規実装）の有効化審査。正規ライセンスAPI |

@@ -6,7 +6,7 @@
   "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
   "profile": "dev (unoptimized), CARGO_PROFILE_DEV_DEBUG=0, CARGO_BUILD_JOBS=4",
   "kernel": "6.18.57",
-  "build_isolation": "Separate baseline and candidate Cargo targets; baseline package rebuilt after clearing rustxng artifacts. No concurrent builds during timings.",
+  "build_isolation": "Separate baseline and candidate Cargo targets; baseline package rebuilt after clearing searx artifacts. No concurrent builds during timings.",
   "fixture_sha256": "df48a6836760f170ed9efc349f70c246ec56bb4d510bbfc1d7c32cbb35a5bee3",
   "evaluator_sha256": "76487e5704974ac5310ab9880a299c52f8caaf7b9ea7070309d3fd0144728591",
   "fusion": {
@@ -123,7 +123,7 @@
         "python3",
         "tools/smoke_agent_setup.py",
         "--binary",
-        "$CARGO_TARGET_DIR/debug/rustxng"
+        "$CARGO_TARGET_DIR/debug/searx"
       ],
       "exit_code": 0,
       "seconds": 1.369

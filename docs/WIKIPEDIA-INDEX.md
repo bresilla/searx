@@ -1,13 +1,13 @@
 # Wikipedia の自前インデックス（公式ダンプから）
 
-`rustxng-wikidump` は、Wikipedia の公式ダンプから**記事の冒頭**を取り出して、ローカルの検索インデックスを作ります。
+`searx-wikidump` は、Wikipedia の公式ダンプから**記事の冒頭**を取り出して、ローカルの検索インデックスを作ります。
 Wikimedia がダンプを配布しているのは、こうした再利用のためです。検索 API を何度も叩く必要がなく、外部への負荷もありません。
 
 ## 作り方
 
 ```bash
 # 公式ミラーの日付ディレクトリを指定する（最新の日付は各ミラーの一覧で確認）
-rustxng-wikidump --index index-wikipedia \
+searx-wikidump --index index-wikipedia \
   --base-url https://ftp.acc.umu.se/mirror/wikimedia.org/dumps/enwiki/20261001/ \
   --parallel 3
 ```

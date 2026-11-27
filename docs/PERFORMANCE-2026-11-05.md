@@ -81,8 +81,8 @@ cargo run --locked --example local_quality -- index-docs bench/quality-questions
 [11系統有効時の基準測定データ](../bench/results/provider-policy-2026-11-05/docs100-before-providers.json)も保持します。
 
 ```bash
-cargo build --locked --release --bin rustxng
-target/release/rustxng --bind 127.0.0.1 --port 29835
+cargo build --locked --release --bin searx
+target/release/searx --bind 127.0.0.1 --port 29835
 # 別の端末で実行
 python3 tools/eval_quality.py --base http://127.0.0.1:29835 \
   --questions bench/quality-questions-100.json --delay 1.1 --json /tmp/docs100.json
@@ -98,7 +98,7 @@ python3 tools/eval_quality.py --base http://127.0.0.1:29835 \
 
 ## 2026-11-08 の再測定
 
-v0.30.0（`51bd480`）に [PR #128](https://github.com/RustXNG/RustXNG/pull/128) のraw content改善を
+v0.30.0（`51bd480`）に [PR #128](https://github.com/bresilla/searx/pull/128) のraw content改善を
 加えたブランチで、同一の100問をStandard設定で再実行しました。質問・正解URL・待機（1.1秒）は
 変更していません。ローカルの文書索引とWikipedia索引も同じものを使用しました。
 

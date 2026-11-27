@@ -6,7 +6,7 @@ Requires cargo build --release done first.
 import json, subprocess, sys, time, urllib.error, urllib.request
 
 ROOT = "/home/sahen/File/Prog/searxng-rust"
-BIN = ROOT + "/target/release/rustxng"
+BIN = ROOT + "/target/release/searx"
 
 def main():
     proc = subprocess.Popen([BIN, "--port", "8897", "--bind", "127.0.0.1"],

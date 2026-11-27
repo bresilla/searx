@@ -1,6 +1,6 @@
 //! Offline audit only: no HTTP requests or database operations are executed.
-use rustxng::engine::EngineResponse;
-use rustxng::{EngineRegistry, Query, Settings};
+use searx::engine::EngineResponse;
+use searx::{EngineRegistry, Query, Settings};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
 fn main() {
@@ -12,7 +12,7 @@ fn main() {
     let mut rows = Vec::new();
     for config in &settings.engines {
         let mut row = serde_json::json!({"name":config.name,"engine":config.engine,"disabled":config.disabled});
-        match rustxng::engines::build(config) {
+        match searx::engines::build(config) {
             Err(error) => row["initialisation_error"] = error.into(),
             Ok(engine) => {
                 let mut cases = Vec::new();

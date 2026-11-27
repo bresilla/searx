@@ -1,5 +1,5 @@
 {
- "source": "rustxng+raw",
+ "source": "searx+raw",
  "queries": [
   {
    "id": "en-tokio",

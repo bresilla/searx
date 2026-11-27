@@ -8,5 +8,5 @@
 use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|data: &[u8]| {
-    let _ = rustxng::crawl::sitemap_locations(data, 1000);
+    let _ = searx::crawl::sitemap_locations(data, 1000);
 });

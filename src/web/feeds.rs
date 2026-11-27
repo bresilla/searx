@@ -12,7 +12,7 @@ use crate::engine::util::encode;
 /// The exact JSON document of upstream's `get_json_response`.
 ///
 /// Only upstream's fields are emitted, which is what a SearXNG client expects.
-/// `suspended_engines` is a rustxng extra (reason and remaining time of a
+/// `suspended_engines` is a searx extra (reason and remaining time of a
 /// suspended engine) and is left out while the list is empty, so an instance
 /// without suspensions keeps the upstream shape.
 /// The richer response (timings, counters, engine data) is served with
@@ -100,7 +100,7 @@ pub fn upstream_json(
     value
 }
 
-/// The rich JSON response (upstream fields plus rustxng extras) for
+/// The rich JSON response (upstream fields plus searx extras) for
 /// `format=json&full=1`.
 pub fn json_response_full(
     response: &SearchResponse,
@@ -189,7 +189,7 @@ pub fn csv_response(response: &SearchResponse) -> Response {
         ));
     }
     let disposition = format!(
-        "attachment;Filename=rustxng-{}.csv",
+        "attachment;Filename=searx-{}.csv",
         response.search_query.replace(['"', '\r', '\n'], "")
     );
     (

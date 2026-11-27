@@ -1,6 +1,6 @@
 # 検索プロバイダーの接続方式と利用条件
 
-RustXNGは外部プロバイダーの検索結果を統合します。RustXNGのAGPLライセンスはコードの利用条件であり、
+searxは外部プロバイダーの検索結果を統合します。searxのAGPLライセンスはコードの利用条件であり、
 外部サイトの自動取得、検索結果の保存・再利用・再配布を許可するものではありません。
 APIキーの要否、取得方式、認証、クォータ、利用目的、再配布条件はプロバイダーごとに確認してください。
 公開APIやRSSであることだけでも、無制限の自動利用を意味しません。
@@ -37,7 +37,7 @@ Nominatimではハードコードした古いUAを削除し、現行バージョ
 `[[engines]] name = "openstreetmap"` の `base_url` に検索エンドポイント全体を指定すれば、
 自前または契約済みのサービスへ切り替えられます。
 
-Mwmblの匿名枠は月1,000回・毎秒1回です。月間枠は上流で適用され、RustXNGは残量を推定しません。
+Mwmblの匿名枠は月1,000回・毎秒1回です。月間枠は上流で適用され、searxは残量を推定しません。
 APIへのアクセス条件と返却データのCC BY-NC-SA 4.0は別です。
 商用アプリからAPIに接続できても、結果の商用再利用まで許可されたとは扱えません。
 保存・再配布時は帰属、非営利条件、継承条件、原著作物の権利を確認してください。
@@ -80,12 +80,12 @@ Yahoo! JAPANとMojeekのアダプターは残します。利用者が明示的�
 既存のユーザー設定が `disabled = false` を明示していれば、その指定は引き続き優先されます。
 既存の有効化設定も見直してください。プロキシ・UA変更やCAPTCHA回避を、利用条件の問題の解決策として扱いません。
 
-## 2026-11-03の追加変更（監査 `RustXNG_全270プロバイダー規約・性能監査` への対応）
+## 2026-11-03の追加変更（監査 `searx_全270プロバイダー規約・性能監査` への対応）
 
 | 変更 | 内容 |
 | --- | --- |
 | NAVER・Keenable・Swisscows を既定無効 | NAVER は公表規約との整合が未確認。Keenable は API キーがなくても公開エンドポイントを呼ぶ。Swisscows は署名付きエンドポイントの第三者利用が未確認。有効化する場合は先に許可・条件を確認してください |
-| API 提供元には識別できる User-Agent を送る | Wikimedia 系、GitHub、crates.io、PyPI、npm、Crossref、OpenAlex、Semantic Scholar、StackExchange、arXiv、Openverse、OSM（Nominatim・Photon）、Open-Meteo 宛ての通信は、ブラウザ風のローテーションではなく `rustxng/<版> (+https://github.com/RustXNG/RustXNG[; 連絡先])` を使う。連絡先は `[outgoing] contact` |
+| API 提供元には識別できる User-Agent を送る | Wikimedia 系、GitHub、crates.io、PyPI、npm、Crossref、OpenAlex、Semantic Scholar、StackExchange、arXiv、Openverse、OSM（Nominatim・Photon）、Open-Meteo 宛ての通信は、ブラウザ風のローテーションではなく `searx/<版> (+https://github.com/bresilla/searx[; 連絡先])` を使う。連絡先は `[outgoing] contact` |
 | `read_page` / 生本文取得 | 識別できる User-Agent を使い、robots.txt（RFC 9309）に従う。robots.txt に到達できない場合のみ、利用者が求めたページは取得を続ける |
 | カテゴリ指定の誤り 22 件を修正 | `categories = ["g","e","n",...]` のように 1 文字ずつの配列になっていた。20 件は設定上有効だったが、実際にはどのカテゴリにも属していなかった。**修正後も、これまで一度も動いていないことを踏まえて 20 件とも既定無効にした**（有効化は各プロバイダーの確認後） |
 | 比較表現の修正 | `settings.toml` のコメントから他社サービスとの優劣を示す記述を除いた |
@@ -132,7 +132,7 @@ Hacker News（Algolia）と Europe PMC も、自動利用についての規定�
 | Keenable | API キーなしで公開エンドポイントを呼ぶ |
 | fynd | 規約未確認 |
 
-2026-11-04 に、既定で無効の一般検索 58 件を 1 件ずつ 5 問で試しました。上の 5 件のほかに結果を返したのは reloado（数分で 429）、ayo・Quark（たびたびタイムアウト）、bing Japan（Bing と同じ結果）です。どれも速度か重複の理由で入れていません。DuckDuckGo、Brave、Mojeek、Qwant、Yandex などは最初の問い合わせから CAPTCHA・アクセス拒否・429 を返すので、この構成でも無効のままです。**RustXNG はこうした拒否を回避しません**（UA の偽装・CAPTCHA の突破・プロキシの切り替えはしません）。
+2026-11-04 に、既定で無効の一般検索 58 件を 1 件ずつ 5 問で試しました。上の 5 件のほかに結果を返したのは reloado（数分で 429）、ayo・Quark（たびたびタイムアウト）、bing Japan（Bing と同じ結果）です。どれも速度か重複の理由で入れていません。DuckDuckGo、Brave、Mojeek、Qwant、Yandex などは最初の問い合わせから CAPTCHA・アクセス拒否・429 を返すので、この構成でも無効のままです。**searx はこうした拒否を回避しません**（UA の偽装・CAPTCHA の突破・プロキシの切り替えはしません）。
 
 比較は `docs/COMPARISON-2026-11-04.md` を参照してください。
 
@@ -146,7 +146,7 @@ Hacker News（Algolia）と Europe PMC も、自動利用についての規定�
 
 [機械可読CSV](providers.csv)は同梱設定の全273エントリ（設定上有効34、無効239）を列挙します。[一次資料の確認記録](provider-policy.json)から、
 接続方式・規約URL・確認日・判断を載せます。**273件中148件は `unreviewed` のまま**で、すべて既定無効です。その他の無効な検索元には制限・登録条件などの確認記録があります。有効34件の条件付き確認と、無効な検索元の調査記録は区別します。
-現在の`clean`は事前に構築したローカル索引だけを検索するため、以前の公開API許可リストは使用しません。クロール済みコンテンツやWikipediaダンプの再利用条件は引き続き適用されます。外部APIが公開されていることと、RustXNGでの自動取得・保存・再配布の許可は別です。無効な検索元を含めた全件の監査が済んだわけではありません。
+現在の`clean`は事前に構築したローカル索引だけを検索するため、以前の公開API許可リストは使用しません。クロール済みコンテンツやWikipediaダンプの再利用条件は引き続き適用されます。外部APIが公開されていることと、searxでの自動取得・保存・再配布の許可は別です。無効な検索元を含めた全件の監査が済んだわけではありません。
 
 `enabled_in_config` は `Settings::enabled_engines` と同じ設定上の条件です。初期化成功・認証の充足・
 そのリクエストのカテゴリ選択・実際の応答を保証しません。設定エントリ数と登録済みエンジン数も区別してください。

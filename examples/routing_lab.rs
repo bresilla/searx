@@ -12,7 +12,7 @@
 //!
 //! * result fusion and re-ranking: ResultContainer::extend + ResultContainer::close
 //! * query term extraction: results::query_terms
-//! * failure taxonomy and error_type(): rustxng::engine::FailureKind
+//! * failure taxonomy and error_type(): searx::engine::FailureKind
 //! * every routing constant: Search::default() (staged_tier, staged_min_results,
 //!   timeout_limit, ban_time_on_fail, max_ban_time_on_fail, empty_result_limit,
 //!   empty_result_cooldown, suspended_times, relevance_weight, authority_weight)
@@ -46,10 +46,10 @@ use std::collections::HashMap;
 use std::fmt::Write as _;
 use std::path::PathBuf;
 
-use rustxng::categories;
-use rustxng::engine::{EngineItem, FailureKind};
-use rustxng::results::{ResultContainer, SearchResult, query_terms};
-use rustxng::settings::Search;
+use searx::categories;
+use searx::engine::{EngineItem, FailureKind};
+use searx::results::{ResultContainer, SearchResult, query_terms};
+use searx::settings::Search;
 
 /// Results cut for the metric columns. nDCG/MRR use this depth.
 const TOP_K: usize = 10;

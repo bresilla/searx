@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one stdio MCP session against a rustxng binary (stdlib only).
+"""Run one stdio MCP session against a searx binary (stdlib only).
 
 This is the part of the agent setup an HTTP check cannot see: the JSON-RPC
 handshake, the tool list and one tool call. It contacts no external network
@@ -89,7 +89,7 @@ def run(binary, settings_path, workdir, env, query, known_url):
                 "params": {
                     "protocolVersion": "2025-06-18",
                     "capabilities": {},
-                    "clientInfo": {"name": "rustxng-smoke", "version": "0"},
+                    "clientInfo": {"name": "searx-smoke", "version": "0"},
                 },
             })
             reader = _LineReader(process.stdout)
@@ -97,7 +97,7 @@ def run(binary, settings_path, workdir, env, query, known_url):
             if not init or "result" not in init:
                 raise McpSmokeError("initialize failed: " + repr(init))
             name = (init["result"].get("serverInfo") or {}).get("name")
-            if name != "rustxng":
+            if name != "searx":
                 raise McpSmokeError("serverInfo.name is " + repr(name))
 
             send({"jsonrpc": "2.0", "method": "notifications/initialized"})

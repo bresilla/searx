@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Evaluate Japanese diagnostic retrieval and broad/fresh discovery on RustXNG.
+"""Evaluate Japanese diagnostic retrieval and broad/fresh discovery on searx.
 
 The evaluator stores the raw server JSON and a separate compact extraction.
-Token counts are deliberately left unmeasured because RustXNG does not specify
+Token counts are deliberately left unmeasured because searx does not specify
 the tokenizer used by any downstream model.
 """
 
@@ -97,7 +97,7 @@ def search(base: str, query: str, language: str, qiita: bool,
            locale: str | None = None,
            baseline_engines: list[str] | None = None) -> dict:
     request_url = build_search_url(base, query, language, qiita, time_range, include_raw_content, locale, baseline_engines)
-    request = urllib.request.Request(request_url, headers={"User-Agent": "rustxng-japanese-search-eval/1.0"})
+    request = urllib.request.Request(request_url, headers={"User-Agent": "searx-japanese-search-eval/1.0"})
     started = time.perf_counter()
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
@@ -207,7 +207,7 @@ def load_context(path: Path | None) -> dict:
 def server_snapshot(base: str, path: str, timeout: float) -> dict:
     """Save a server diagnostic endpoint verbatim when it is available."""
     try:
-        request = urllib.request.Request(base.rstrip("/") + path, headers={"User-Agent": "rustxng-japanese-search-eval/1.0"})
+        request = urllib.request.Request(base.rstrip("/") + path, headers={"User-Agent": "searx-japanese-search-eval/1.0"})
         with urllib.request.urlopen(request, timeout=timeout) as response:
             body = response.read()
             return {"status": response.status, "sha256": hashlib.sha256(body).hexdigest(),
@@ -303,7 +303,7 @@ def main() -> None:
         "repeats": args.repeats, "delay_seconds": args.delay, "timeout_seconds": args.timeout,
         "raw_content_requested": args.include_raw_content, "corpora": corpus_files,
         "upstream_request_count": None,
-        "scope": "Counts RustXNG search calls, not provider requests or quota consumption. Server routing, retries, cache and other clients affect upstream traffic; review provider terms and quota before running.",
+        "scope": "Counts searx search calls, not provider requests or quota consumption. Server routing, retries, cache and other clients affect upstream traffic; review provider terms and quota before running.",
     }
     if args.dry_run:
         print(json.dumps(plan, ensure_ascii=False, indent=2))

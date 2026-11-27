@@ -16,9 +16,9 @@ use rmcp::service::RunningService;
 use rmcp::{RoleClient, ServiceExt};
 use serde_json::{Value, json};
 
-use rustxng::aggregator::Searcher;
-use rustxng::mcp::McpServer;
-use rustxng::settings::{EngineConfig, Settings};
+use searx::aggregator::Searcher;
+use searx::mcp::McpServer;
+use searx::settings::{EngineConfig, Settings};
 
 /// The page behind the first result.
 const PAGE: &str = "<html><body><nav>menu</nav><article>Ownership is Rust's \
@@ -192,7 +192,7 @@ async fn tools_are_listed_read_only_with_schemas() {
     let info = client.peer_info().expect("server info");
     assert_eq!(
         info.server_info.as_ref().expect("server info").name,
-        "rustxng"
+        "searx"
     );
     let tools = client.list_all_tools().await.unwrap();
     let mut names: Vec<&str> = tools.iter().map(|tool| tool.name.as_ref()).collect();
@@ -643,14 +643,14 @@ async fn bad_arguments_are_reported_as_errors() {
 /// The real binary speaks MCP on stdout and keeps its logs off it.
 #[test]
 fn the_binary_serves_mcp_on_stdio() {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_rustxng"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_searx"))
         .arg("mcp")
         .env("RUST_LOG", "debug")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .expect("start rustxng mcp");
+        .expect("start searx mcp");
     let mut stdin = child.stdin.take().unwrap();
     let mut stdout = BufReader::new(child.stdout.take().unwrap());
     // Drain stderr while the test talks to the child: debug logging can exceed
@@ -679,7 +679,7 @@ fn the_binary_serves_mcp_on_stdio() {
     );
     let initialized = receive();
     assert_eq!(initialized["id"], 1);
-    assert_eq!(initialized["result"]["serverInfo"]["name"], "rustxng");
+    assert_eq!(initialized["result"]["serverInfo"]["name"], "searx");
     send(json!({"jsonrpc": "2.0", "method": "notifications/initialized"}));
     send(json!({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}));
     let listed = receive();

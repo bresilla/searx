@@ -204,7 +204,7 @@ impl LocalIndex {
             || schema.get_field(INDEXED_AT).is_err()
         {
             return Err(format!(
-                "the index at {path:?} was built by an older version (schema < {SCHEMA_VERSION}); rebuild it with `rustxng-index crawl`"
+                "the index at {path:?} was built by an older version (schema < {SCHEMA_VERSION}); rebuild it with `searx-index crawl`"
             ));
         }
         let fields = Fields {

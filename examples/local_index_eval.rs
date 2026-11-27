@@ -2,7 +2,7 @@ use std::collections::HashSet;
 use std::path::PathBuf;
 use std::time::Instant;
 
-use rustxng::localindex::{LocalIndex, Page, SCHEMA_VERSION};
+use searx::localindex::{LocalIndex, Page, SCHEMA_VERSION};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};

@@ -5,13 +5,13 @@ use crate::results::{SearchResult, UnresponsiveEngine};
 use serde_json::{Value, json};
 use std::time::Instant;
 
-/// Run explicitly with RUSTXNG_BUDGET_INPUT and RUSTXNG_BUDGET_OUTPUT.
+/// Run explicitly with SEARX_BUDGET_INPUT and SEARX_BUDGET_OUTPUT.
 /// Input is an uncompressed eval_quality --retain-payload report.
 #[test]
 #[ignore = "offline artifact generation; requires retained evaluation responses"]
 fn replay_payload_budgets() {
-    let input = std::env::var("RUSTXNG_BUDGET_INPUT").expect("input report path");
-    let output = std::env::var("RUSTXNG_BUDGET_OUTPUT").expect("output artifact path");
+    let input = std::env::var("SEARX_BUDGET_INPUT").expect("input report path");
+    let output = std::env::var("SEARX_BUDGET_OUTPUT").expect("output artifact path");
     let report: Value = serde_json::from_slice(&std::fs::read(input).unwrap()).unwrap();
     let encodings = ["cl100k_base", "o200k_base"];
     // Exclude one-time embedded-vocabulary loading from steady-state packing.

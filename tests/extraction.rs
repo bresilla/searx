@@ -38,7 +38,7 @@ fn every_page_keeps_its_content_and_drops_page_chrome() {
         let name = entry["file"].as_str().expect("file name");
         let html = std::fs::read_to_string(dir.join(name)).expect("fixture html");
         let document = Html::parse_document(&html);
-        let text = rustxng::content::main_text_limited(&document, 1_000_000);
+        let text = searx::content::main_text_limited(&document, 1_000_000);
 
         for expected in entry["must_contain"].as_array().expect("must_contain") {
             let expected = expected.as_str().expect("string");

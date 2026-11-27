@@ -1,6 +1,6 @@
 # ドキュメント案内
 
-RustXNG の文書は目的別に分かれています。初めての場合は README の Quick start から始めてください。
+searx の文書は目的別に分かれています。初めての場合は README の Quick start から始めてください。
 
 ## 導入と運用
 

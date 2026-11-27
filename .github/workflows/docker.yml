@@ -54,7 +54,7 @@ jobs:
           load: true
           push: false
           platforms: linux/${{ matrix.arch }}
-          tags: rustxng-verify:local
+          tags: searx-verify:local
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ inputs.source_ref }}
@@ -66,9 +66,9 @@ jobs:
           ARCH: ${{ matrix.arch }}
         run: |
           set -euo pipefail
-          actual=$(docker image inspect --format '{{.Architecture}}' rustxng-verify:local)
+          actual=$(docker image inspect --format '{{.Architecture}}' searx-verify:local)
           test "$actual" = "$ARCH"
-          bash tools/smoke_container.sh rustxng-verify:local "${RELEASE_TAG#v}"
+          bash tools/smoke_container.sh searx-verify:local "${RELEASE_TAG#v}"
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         if: ${{ !inputs.dry_run }}
         with:
@@ -83,7 +83,7 @@ jobs:
           set -euo pipefail
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           staging="staging-${SOURCE_SHA:0:12}-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$ARCH"
-          docker tag rustxng-verify:local "$image:$staging"
+          docker tag searx-verify:local "$image:$staging"
           docker push "$image:$staging"
           ref=$(docker image inspect --format '{{index .RepoDigests 0}}' "$image:$staging")
           [[ "$ref" =~ @sha256:[0-9a-f]{64}$ ]]

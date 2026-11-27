@@ -53,6 +53,6 @@
 
 - Exaの保存済みスコアは単一スナップショット。同時比較ではなく、上流の変動を含む
 - この100問の正解URLはシード作成に使われた経緯があり、自前索引が有利に出る（docs/COMPARISON-2026-11-04.md の注意を参照）
-- 設定の差分（weight・relevance_weight・52件の無効化・exaapi有効化）は /tmp/rustxng-tos-standard.toml。api_key はリポジトリへ書かない
+- 設定の差分（weight・relevance_weight・52件の無効化・exaapi有効化）は /tmp/searx-tos-standard.toml。api_key はリポジトリへ書かない
 - 実装した構造改善: src/official.rs（公式サイトの言語版を1プローブで追加・600ms上限・失敗時は何も加えない）、src/aggregator.rs（多ホスト索引の1ホスト最大3件。Wikipedia単一ホスト索引は対象外）、src/engines/tavily.rs（新規・正規ライセンスAPI）
 - 残る改善候補: local_index のノイズ制御の更なる調整、他の許諾済み広域API（Marginalia・Mojeek・Brave はキーが必要）

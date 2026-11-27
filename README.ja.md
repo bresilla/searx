@@ -1,25 +1,25 @@
-# RustXNG
+# searx
 
 [English](README.md) · [한국어](README.ko.md)
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="static/logo-wordmark-light.png">
-    <img src="static/logo-wordmark.png" alt="RustXNG" width="440">
+    <img src="static/logo-wordmark.png" alt="searx" width="440">
   </picture>
 </p>
 
-RustXNGは、Rustで作られたセルフホスト型メタ検索エンジンです。[SearXNG](https://github.com/searxng/searxng)をもとに作りました。複数の検索サービスから結果を集めて、JSON APIやMCPを使ってAIエージェントに渡せます。
+searxは、Rustで作られたセルフホスト型メタ検索エンジンです。[SearXNG](https://github.com/searxng/searxng)をもとに作りました。複数の検索サービスから結果を集めて、JSON APIやMCPを使ってAIエージェントに渡せます。
 
 Web全体を独自に索引化する検索エンジンではありません。必要なサイトをクロールしてローカル索引を作ったり、Wikipediaの公式ダンプから索引を作ったりできます。
 
 ## 使い始める
 
-[Releases](https://github.com/RustXNG/RustXNG/releases)からOSに合うバイナリを入手できます。実行前に、公開されているSHA-256チェックサムを確認してください。Cargoからも導入できます。
+[Releases](https://github.com/bresilla/searx/releases)からOSに合うバイナリを入手できます。実行前に、公開されているSHA-256チェックサムを確認してください。Cargoからも導入できます。
 
 <!-- x-release-please-start-version -->
 ```bash
-cargo install --git https://github.com/RustXNG/RustXNG.git --tag v0.32.0 --locked
+cargo install --git https://github.com/bresilla/searx.git --tag v0.32.0 --locked
 ```
 <!-- x-release-please-end -->
 
@@ -28,7 +28,7 @@ cargo install --git https://github.com/RustXNG/RustXNG.git --tag v0.32.0 --locke
 サーバーを起動します。
 
 ```bash
-rustxng --bind 127.0.0.1 --port 29483
+searx --bind 127.0.0.1 --port 29483
 ```
 
 別のターミナルから検索できます。
@@ -50,7 +50,7 @@ curl --fail --get 'http://127.0.0.1:29483/search' \
 組み込みのMCPサーバーを起動できます。
 
 ```bash
-rustxng mcp
+searx mcp
 ```
 
 MCPには、読み取り専用のツールが2つあります。
@@ -74,9 +74,9 @@ Standardに含まれる検索先は、API・RSS・JSON形式のエンドポイ�
 
 | 構成 | コマンド | 検索先 |
 | --- | --- | --- |
-| Standard | `rustxng` | 利用条件を確認・記録した、キー不要の34エントリと自前の索引 |
-| Clean | `rustxng --profile clean` | クロール索引とWikipediaダンプ索引だけを検索。外部検索APIは使わない |
-| Full | `rustxng --profile full` | 追加のHTML検索元と、有料のExa Search（APIキーが必要） |
+| Standard | `searx` | 利用条件を確認・記録した、キー不要の34エントリと自前の索引 |
+| Clean | `searx --profile clean` | クロール索引とWikipediaダンプ索引だけを検索。外部検索APIは使わない |
+| Full | `searx --profile full` | 追加のHTML検索元と、有料のExa Search（APIキーが必要） |
 
 StandardとFullでは、利用する外部検索サービスに検索語を送信します。Cleanはローカル索引だけを検索しますが、本文取得などを明示的に使うと外部通信が発生する場合があります。MCPでも同じプロファイルを選べます。
 
@@ -88,7 +88,7 @@ Dockerでも起動できます。
 
 ```bash
 docker run --rm -p 127.0.0.1:29483:29483 \
-  -e SEARXNG_PORT=29483 ghcr.io/sahenjp/rustxng:latest \
+  -e SEARXNG_PORT=29483 ghcr.io/bresilla/searx:latest \
   --bind 0.0.0.0 --port 29483
 ```
 
@@ -102,10 +102,10 @@ idle_timeout = 600
 ```
 
 ```bash
-rustxng --config my-settings.toml
+searx --config my-settings.toml
 ```
 
-設定が壊れていないかは`rustxng --check-config`で確認できます。プロファイルと設定を読み込み、エンジンを構築して`{"profile", "ready", "engines", "local_index", "reasons", "warnings"}`を出力し（`warnings`は`search.max_page = 0`のような「有効だが意図と異なり得る」設定の指摘）、ポートを開かずに終了します。更新の確認には`rustxng --check-update`、対応するバイナリの更新には`rustxng --update`を使います。パッケージ管理やDockerで導入した場合は、それぞれの方法で更新してください。
+設定が壊れていないかは`searx --check-config`で確認できます。プロファイルと設定を読み込み、エンジンを構築して`{"profile", "ready", "engines", "local_index", "reasons", "warnings"}`を出力し（`warnings`は`search.max_page = 0`のような「有効だが意図と異なり得る」設定の指摘）、ポートを開かずに終了します。更新の確認には`searx --check-update`、対応するバイナリの更新には`searx --update`を使います。パッケージ管理やDockerで導入した場合は、それぞれの方法で更新してください。
 
 `/healthz`はプロセスが応答するかだけを返します。`/readyz`は検索元が構成されているか（`engines`、`local_index`）を返し、ページは配信できても検索できない構成では503になります。どちらも外部プロバイダーへは問い合わせません。結果が返ることは実際のJSON検索で確認してください。実行時メトリクスは`/stats`と`/metrics`にあります。プロセスは`SIGTERM`とCtrl-Cで安全に停止し、処理中のリクエストを終えてから終了します。
 
@@ -119,7 +119,7 @@ rustxng --config my-settings.toml
 
 数値はすべて開発者自身の環境で測った自己申告の値です。機械や回線が変われば結果も変わります。信頼する前に[docs/BENCHMARK.md](docs/BENCHMARK.md)の手順で自分の環境で再測定してください。
 
-ExaやTavilyとの比較には構造的な差もあります。RustXNGは複数の検索元の結果を1つの順位リストに統合するメタ検索で、両APIは単一の索引を返します。統合するだけで命中率は上がるため、測定差がそのまま検索元ごとの品質差を示すわけではありません。これらの数値は工程の記録として読み、優劣の結論にはしないでください。
+ExaやTavilyとの比較には構造的な差もあります。searxは複数の検索元の結果を1つの順位リストに統合するメタ検索で、両APIは単一の索引を返します。統合するだけで命中率は上がるため、測定差がそのまま検索元ごとの品質差を示すわけではありません。これらの数値は工程の記録として読み、優劣の結論にはしないでください。
 
 ## 関連ドキュメント
 
@@ -131,6 +131,6 @@ ExaやTavilyとの比較には構造的な差もあります。RustXNGは複数�
 
 ## 開発への参加とライセンス
 
-不具合の報告や提案は[Issues](https://github.com/RustXNG/RustXNG/issues)と[Discussions](https://github.com/RustXNG/RustXNG/discussions)へお願いします。PRも歓迎します。詳しくは[CONTRIBUTING.md](CONTRIBUTING.md)、[GOVERNANCE.md](GOVERNANCE.md)、[MAINTAINERS.md](MAINTAINERS.md)を見てください。
+不具合の報告や提案は[Issues](https://github.com/bresilla/searx/issues)と[Discussions](https://github.com/bresilla/searx/discussions)へお願いします。PRも歓迎します。詳しくは[CONTRIBUTING.md](CONTRIBUTING.md)、[GOVERNANCE.md](GOVERNANCE.md)、[MAINTAINERS.md](MAINTAINERS.md)を見てください。
 
-RustXNGのライセンスは[AGPL-3.0-or-later](LICENSE)です。SearXNGと外部の貢献者への帰属表示は[NOTICE](NOTICE)に記載しています。コードのライセンスは、外部検索サービスのデータ取得や再配布を無条件に許可するものではありません。
+searxのライセンスは[AGPL-3.0-or-later](LICENSE)です。SearXNGと外部の貢献者への帰属表示は[NOTICE](NOTICE)に記載しています。コードのライセンスは、外部検索サービスのデータ取得や再配布を無条件に許可するものではありません。
