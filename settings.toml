@@ -404,6 +404,12 @@ shortcut = "dm"
 categories = ["videos"]
 
 [[engines]]
+name = "youtube"
+engine = "youtube"
+shortcut = "yt"
+categories = ["videos"]
+
+[[engines]]
 name = "deezer"
 engine = "deezer"
 disabled = true # Disabled until endpoint/use conditions are reviewed.

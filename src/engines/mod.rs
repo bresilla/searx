@@ -66,6 +66,7 @@ pub mod crates;
 pub mod crossref;
 pub mod currency_convert;
 pub mod dailymotion;
+pub mod youtube;
 pub mod deepl;
 pub mod deepseek;
 pub mod deezer;
@@ -272,6 +273,7 @@ pub fn build(config: &EngineConfig) -> Result<EngineHandle, String> {
         "crates" => crates::Crates::from_config(config)?,
         "crossref" => crossref::Crossref::from_config(config)?,
         "dailymotion" => dailymotion::Dailymotion::from_config(config)?,
+        "youtube" => youtube::YouTube::from_config(config)?,
         "deezer" => deezer::Deezer::from_config(config)?,
         "docker_hub" => docker_hub::DockerHub::from_config(config)?,
         "duckduckgo" => duckduckgo::DuckDuckGo::from_config(config)?,
